@@ -1,661 +1,856 @@
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ClipForge-Local | دمج ومعالجة الفيديو محلياً</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cairo -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>استوديو Muscles Ultra Pro - قمة الاستقرار والمؤثرات</title>
     <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-        /* Custom Theme Variables */
         :root {
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --bg-main: #0b1329;
-            --bg-card: #1c2541;
-            --border-color: #334155;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --glow: rgba(59, 130, 246, 0.25);
+            --main-black: #0d0d0d;
+            --accent-color: #cc0000;
+            --dark-gray: #1a1a1a;
         }
 
-        /* Theme Presets */
-        .theme-blue {
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --bg-main: #0f172a;
-            --bg-card: #1e293b;
-            --border-color: #334155;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --glow: rgba(59, 130, 246, 0.2);
-        }
-
-        .theme-gold {
-            --primary: #d97706;
-            --primary-hover: #b45309;
-            --bg-main: #18181b;
-            --bg-card: #27272a;
-            --border-color: #3f3f46;
-            --text-main: #f4f4f5;
-            --text-muted: #a1a1aa;
-            --glow: rgba(217, 119, 6, 0.2);
-        }
-
-        .theme-black {
-            --primary: #ffffff;
-            --primary-hover: #e4e4e7;
-            --bg-main: #09090b;
-            --bg-card: #18181b;
-            --border-color: #27272a;
-            --text-main: #fafafa;
-            --text-muted: #a1a1aa;
-            --glow: rgba(255, 255, 255, 0.1);
-        }
-
-        .theme-olive {
-            --primary: #84cc16;
-            --primary-hover: #65a30d;
-            --bg-main: #0c1a10;
-            --bg-card: #142d1b;
-            --border-color: #1e3f27;
-            --text-main: #f0fdf4;
-            --text-muted: #86efac;
-            --glow: rgba(132, 204, 22, 0.2);
-        }
-
-        /* Apply CSS Variables */
         body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
         }
-        .card {
-            background-color: var(--bg-card);
-            border-color: var(--border-color);
+
+        .workspace {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            width: 100%;
+            max-width: 1550px;
         }
-        .text-muted {
-            color: var(--text-muted);
+
+        .sidebar {
+            background-color: var(--dark-gray);
+            padding: 25px;
+            border-radius: 15px;
+            width: 530px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+            max-height: 95vh;
+            overflow-y: auto;
         }
-        .border-theme {
-            border-color: var(--border-color);
+
+        .sidebar h2 {
+            text-align: center;
+            color: var(--accent-color);
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
         }
-        .btn-primary {
-            background-color: var(--primary);
-            color: #000000;
+
+        .control-group {
+            margin-bottom: 15px;
+            background: #151515;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #252525;
         }
-        .theme-black .btn-primary {
-            color: #000000;
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #aaa;
         }
-        .theme-blue .btn-primary, .theme-olive .btn-primary {
-            color: #ffffff;
+
+        input[type="text"], input[type="number"], select, input[type="file"], input[type="color"], input[type="range"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #080808;
+            color: white;
+            box-sizing: border-box;
         }
-        .theme-gold .btn-primary {
-            color: #ffffff;
+
+        input[type="color"] { height: 40px; cursor: pointer; }
+        input[type="range"] { padding: 0; cursor: pointer; accent-color: var(--accent-color); }
+
+        .range-val { float: left; color: var(--accent-color); font-weight: bold; font-size: 12px; }
+
+        .image-timeline-table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+            font-size: 11px;
         }
-        .btn-primary:hover {
-            background-color: var(--primary-hover);
+        .image-timeline-table th, .image-timeline-table td {
+            border: 1px solid #333;
+            padding: 6px;
+            text-align: center;
         }
-        .glow-effect {
-            box-shadow: 0 0 20px var(--glow);
+        .image-timeline-table th { background: #000; color: #ffb300; }
+        .image-timeline-table img {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 4px;
         }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+        .table-input {
+            width: 100%;
+            padding: 6px;
+            background: #000;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 11px;
         }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-main);
+
+        .audio-trimmer-container {
+            position: relative;
+            height: 40px;
+            margin-top: 10px;
+            background: #000;
+            border-radius: 6px;
+            border: 1px solid #333;
         }
-        ::-webkit-scrollbar-thumb {
-            background: var(--border-color);
-            border-radius: 3px;
+        .audio-slider {
+            position: absolute;
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+            pointer-events: none;
+            top: 12px;
+            margin: 0;
+        }
+        .audio-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            pointer-events: auto;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            cursor: pointer;
+            box-shadow: 0 0 8px var(--accent-color);
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .btn-preview { background-color: #1565c0; box-shadow: 0 4px 10px rgba(21, 101, 192, 0.3); }
+        .btn-generate { background-color: #b71c1c; box-shadow: 0 4px 15px rgba(183, 28, 28, 0.4); font-size: 16px; padding: 15px; }
+        .btn-action:hover { filter: brightness(1.2); }
+
+        .preview-area { flex: 1; min-width: 350px; max-width: 650px; text-align: center; }
+        
+        #canvas-container {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            border: 4px solid #333;
+            position: relative;
+        }
+        canvas { width: 100%; height: 100%; display: block; }
+
+        .progress-box {
+            display: none;
+            background: #080808;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--accent-color);
+            margin-top: 15px;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 10px;
+            background: var(--accent-color);
+            border-radius: 5px;
         }
     </style>
 </head>
-<body class="theme-blue min-h-screen flex flex-col transition-all duration-300">
+<body>
 
-    <!-- Header / شريط التحكم العلوي -->
-    <header class="border-b border-theme py-4 px-6 flex justify-between items-center bg-opacity-70 backdrop-blur-md sticky top-0 z-50">
-        <div class="flex items-center gap-3">
-            <div class="p-2 bg-white/5 rounded-lg border border-theme glow-effect">
-                <i data-lucide="zap" class="w-6 h-6 text-[var(--primary)] animate-pulse"></i>
-            </div>
-            <div>
-                <h1 class="text-xl font-extrabold tracking-wide flex items-center gap-2">
-                    ClipForge <span class="text-xs px-2 py-0.5 rounded-full border border-theme text-muted font-normal">Local v1.0</span>
-                </h1>
-                <p class="text-xs text-muted">معالجة فورية للفيديو عبر المتصفح باستخدام FFmpeg.wasm</p>
-            </div>
-        </div>
+    <h1 style="color: white; margin-bottom: 25px;">🎬 استوديو Muscles Ultra Pro - مصلح المؤثرات الكامل</h1>
 
-        <!-- Theme Selector & Actions -->
-        <div class="flex items-center gap-4">
-            <!-- Theme Buttons -->
-            <div class="flex items-center gap-1.5 bg-white/5 p-1 rounded-lg border border-theme">
-                <button onclick="setTheme('blue')" class="w-6 h-6 rounded-full bg-blue-500 border border-white/20 hover:scale-110 transition-transform" title="أزرق"></button>
-                <button onclick="setTheme('gold')" class="w-6 h-6 rounded-full bg-amber-600 border border-white/20 hover:scale-110 transition-transform" title="ذهبي"></button>
-                <button onclick="setTheme('olive')" class="w-6 h-6 rounded-full bg-lime-600 border border-white/20 hover:scale-110 transition-transform" title="زيتوني"></button>
-                <button onclick="setTheme('black')" class="w-6 h-6 rounded-full bg-zinc-400 border border-white/20 hover:scale-110 transition-transform" title="أسود"></button>
-            </div>
-
-            <!-- Docs / Info Button -->
-            <button onclick="toggleModal('info-modal')" class="p-2 hover:bg-white/5 rounded-lg border border-theme text-muted hover:text-white transition-colors">
-                <i data-lucide="help-circle" class="w-5 h-5"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- Main Workspace / مساحة العمل الرئيسية -->
-    <main class="flex-1 p-6 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-        <!-- المستطيل الأول: مدخلات الصوت والفيديو والخيارات (Panel 1: Inputs) -->
-        <section class="card border rounded-2xl p-6 flex flex-col justify-between space-y-6 glow-effect transition-all duration-300">
-            <div class="space-y-6">
-                <div class="flex items-center gap-2 border-b border-theme pb-3">
-                    <i data-lucide="file-video" class="w-5 h-5 text-[var(--primary)]"></i>
-                    <h2 class="text-lg font-bold">1. ملفات الوسائط</h2>
-                </div>
-
-                <!-- Video File Input -->
-                <div class="space-y-2">
-                    <label class="block text-sm font-semibold text-muted">ملف الفيديو الأساسي</label>
-                    <div id="video-dropzone" class="border-2 border-dashed border-theme hover:border-[var(--primary)] rounded-xl p-4 text-center cursor-pointer transition-colors relative group">
-                        <input type="file" id="video-input" accept="video/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
-                        <div class="space-y-2 pointer-events-none">
-                            <i data-lucide="clapperboard" class="w-8 h-8 mx-auto text-muted group-hover:text-[var(--primary)] transition-colors"></i>
-                            <p class="text-xs text-muted" id="video-file-name">اسحب وأسقط ملف الفيديو أو اضغط للتصفح</p>
-                            <p class="text-[10px] text-zinc-500">MP4, WebM, MKV (بحد أقصى 150MB)</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Audio File Input -->
-                <div class="space-y-2">
-                    <label class="block text-sm font-semibold text-muted">ملف الصوت المضاف</label>
-                    <div id="audio-dropzone" class="border-2 border-dashed border-theme hover:border-[var(--primary)] rounded-xl p-4 text-center cursor-pointer transition-colors relative group">
-                        <input type="file" id="audio-input" accept="audio/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
-                        <div class="space-y-2 pointer-events-none">
-                            <i data-lucide="music" class="w-8 h-8 mx-auto text-muted group-hover:text-[var(--primary)] transition-colors"></i>
-                            <p class="text-xs text-muted" id="audio-file-name">اسحب وأسقط ملف الصوت أو اضغط للتصفح</p>
-                            <p class="text-[10px] text-zinc-500">MP3, WAV, AAC (بحد أقصى 50MB)</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Basic Options -->
-                <div class="space-y-4 pt-4 border-t border-theme">
-                    <label class="block text-sm font-semibold text-muted">إعدادات الدمج</label>
-                    
-                    <!-- Mode Selector -->
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="setMode('replace')" id="mode-replace" class="p-2.5 rounded-lg border text-xs font-semibold text-center transition-all bg-white/5 border-[var(--primary)] text-[var(--primary)]">
-                            استبدال الصوت بالكامل
-                        </button>
-                        <button onclick="setMode('mix')" id="mode-mix" class="p-2.5 rounded-lg border text-xs font-semibold text-center transition-all border-theme text-muted hover:bg-white/5">
-                            دمج الصوتين معاً
-                        </button>
-                    </div>
-
-                    <!-- Volume Adjuster (Simulated parameters) -->
-                    <div class="space-y-2">
-                        <div class="flex justify-between text-xs">
-                            <span class="text-muted">مستوى صوت الخلفية الجديد</span>
-                            <span id="vol-val" class="text-[var(--primary)]">100%</span>
-                        </div>
-                        <input type="range" id="volume-slider" min="0" max="200" value="100" oninput="document.getElementById('vol-val').innerText = this.value + '%'" class="w-full accent-[var(--primary)] bg-white/10 h-1.5 rounded-lg appearance-none cursor-pointer">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Footer of Panel 1 -->
-            <div class="text-[11px] text-muted text-center bg-white/5 p-2.5 rounded-lg border border-theme">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5 inline-block ml-1 text-emerald-500"></i>
-                تتم معالجة جميع الملفات محلياً داخل متصفحك بنسبة 100% دون رفعها لأي خادم.
-            </div>
-        </section>
-
-        <!-- المستطيل الثاني: المعاينة وبدء التشغيل (Panel 2: Preview & Process) -->
-        <section class="card border rounded-2xl p-6 flex flex-col justify-between space-y-6 glow-effect transition-all duration-300">
-            <div class="space-y-6 flex-1 flex flex-col">
-                <div class="flex items-center gap-2 border-b border-theme pb-3">
-                    <i data-lucide="eye" class="w-5 h-5 text-[var(--primary)]"></i>
-                    <h2 class="text-lg font-bold">2. شاشة المعاينة</h2>
-                </div>
-
-                <!-- Video Player Container -->
-                <div class="relative bg-black/40 rounded-xl overflow-hidden border border-theme flex-1 flex items-center justify-center min-h-[220px] group">
-                    <!-- Standard HTML5 Video Player -->
-                    <video id="preview-player" controls class="w-full h-full object-contain hidden"></video>
-
-                    <!-- Processed Badge / وسم حالة المعالجة -->
-                    <div id="processed-badge" class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-md hidden flex items-center gap-1.5 shadow-lg z-10 animate-pulse">
-                        <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
-                        <span>تمت المعالجة: يمكنك الآن المشاهدة أو التحميل</span>
-                    </div>
-
-                    <!-- Placeholder when no video is loaded -->
-                    <div id="player-placeholder" class="text-center p-6 space-y-3">
-                        <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto border border-theme">
-                            <i data-lucide="play" class="w-8 h-8 text-muted"></i>
-                        </div>
-                        <p class="text-sm text-muted">قم برفع فيديو لتتمكن من معاينته هنا قبل البدء</p>
-                    </div>
-
-                    <!-- Overlay Video Info badge -->
-                    <div id="video-info-badge" class="absolute top-3 right-3 bg-black/80 backdrop-blur-sm border border-theme text-[10px] px-2.5 py-1 rounded-md hidden">
-                        <span id="video-res">1920x1080</span> | <span id="video-dur">00:00</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Process Button -->
-            <div class="pt-4 border-t border-theme">
-                <button id="process-btn" onclick="startProcessing()" disabled class="w-full py-4 px-6 rounded-xl font-bold flex items-center justify-center gap-3 transition-all duration-300 opacity-50 cursor-not-allowed btn-primary text-base shadow-lg">
-                    <i data-lucide="cpu" class="w-5 h-5"></i>
-                    <span>ابدأ معالجة ودمج الملفات</span>
-                </button>
-                <p id="process-warning" class="text-[11px] text-center text-rose-400 mt-2">يرجى رفع ملف فيديو وملف صوت لتفعيل المعالجة</p>
-            </div>
-        </section>
-
-        <!-- المستطيل الثالث: شريط التقدم والتحميل والتحكم (Panel 3: Progress & Output) -->
-        <section class="card border rounded-2xl p-6 flex flex-col justify-between space-y-6 glow-effect transition-all duration-300">
-            <div class="space-y-6 flex-1 flex flex-col">
-                <div class="flex items-center gap-2 border-b border-theme pb-3">
-                    <i data-lucide="activity" class="w-5 h-5 text-[var(--primary)]"></i>
-                    <h2 class="text-lg font-bold">3. حالة المعالجة والتصدير</h2>
-                </div>
-
-                <!-- Progress Section -->
-                <div class="space-y-4 bg-white/5 p-4 rounded-xl border border-theme">
-                    <div class="flex justify-between items-center">
-                        <span class="text-sm font-semibold">حالة العملية:</span>
-                        <span id="process-status" class="text-xs text-muted">بانتظار المدخلات...</span>
-                    </div>
-
-                    <!-- Linear Progress Bar -->
-                    <div class="w-full bg-white/10 h-3 rounded-full overflow-hidden relative">
-                        <div id="progress-bar" class="bg-[var(--primary)] h-full w-0 transition-all duration-300 ease-out rounded-full" style="box-shadow: 0 0 10px var(--primary);"></div>
-                    </div>
-
-                    <div class="flex justify-between text-[11px] text-muted">
-                        <span id="progress-percent">0%</span>
-                        <span id="time-elapsed">الوقت المنقضي: 0ث</span>
-                    </div>
-                </div>
-
-                <!-- Logs / FFmpeg Terminal Output -->
-                <div class="flex-1 flex flex-col space-y-2">
-                    <div class="flex justify-between items-center">
-                        <label class="text-xs font-semibold text-muted">سجل عمليات FFmpeg محاكي:</label>
-                        <button onclick="clearLogs()" class="text-[10px] text-rose-400 hover:underline">مسح السجل</button>
-                    </div>
-                    <div id="terminal-log" class="flex-1 bg-black/60 border border-theme rounded-xl p-3 font-mono text-[11px] text-emerald-400/90 overflow-y-auto max-h-[180px] min-h-[120px] space-y-1 scrollbar">
-                        <div class="text-zinc-500">[نظام] بانتظار بدء المعالجة لتهيئة FFmpeg.wasm...</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Download and Output Action Card -->
-            <div class="pt-4 border-t border-theme space-y-3">
-                <div id="download-box" class="border border-dashed border-theme bg-white/5 rounded-xl p-4 text-center space-y-3 opacity-50">
-                    <div class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center mx-auto border border-theme">
-                        <i id="download-icon" data-lucide="download-cloud" class="w-5 h-5 text-muted"></i>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-sm font-bold">الملف الجاهز للتصدير</h4>
-                        <p class="text-[11px] text-muted" id="download-status-text">سيظهر رابط التحميل المباشر هنا فور اكتمال المعالجة</p>
-                    </div>
-                    <a id="download-btn" href="#" download="clipforge_output.mp4" class="block w-full py-2.5 px-4 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs font-bold transition-all pointer-events-none opacity-50">
-                        تحميل الفيديو النهائي MP4
-                    </a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Info Modal / نافذة المعلومات والمساعدة -->
-    <div id="info-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
-        <div class="card border rounded-2xl p-6 max-w-lg w-full mx-4 space-y-6 glow-effect">
-            <div class="flex justify-between items-center border-b border-theme pb-3">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="info" class="text-[var(--primary)] w-5 h-5"></i>
-                    <h3 class="text-lg font-bold">حول أداة ClipForge-Local</h3>
-                </div>
-                <button onclick="toggleModal('info-modal')" class="text-muted hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
+    <div class="workspace">
+        <div class="sidebar">
+            <h2>⚙️ لوحة التحكم والمونتاج</h2>
             
-            <div class="space-y-4 text-sm leading-relaxed">
-                <p>
-                    هذه الأداة مصممة لتعمل بالكامل داخل متصفح المستخدم دون الحاجة لرفع الفيديوهات إلى خوادم خارجية، مما يضمن أماناً وخصوصية وسرعة فائقة.
-                </p>
-                <div class="bg-white/5 p-3 rounded-lg border border-theme text-xs space-y-2">
-                    <h4 class="font-bold text-[var(--primary)]">كيفية ربط الكود بـ FFmpeg.wasm الحقيقي:</h4>
-                    <p class="text-muted">
-                        يمكنك بسهولة استبدال دالة المحاكاة <code>startProcessing()</code> في ملف الـ Javascript بـ:
-                    </p>
-                    <pre class="bg-black/40 p-2 rounded text-[10px] font-mono text-emerald-300 overflow-x-auto dir-ltr text-left">
-const { createFFmpeg, fetchFile } = FFmpeg;
-const ffmpeg = createFFmpeg({ log: true });
-await ffmpeg.load();
-ffmpeg.FS('writeFile', 'video.mp4', await fetchFile(videoFile));
-ffmpeg.FS('writeFile', 'audio.mp3', await fetchFile(audioFile));
-await ffmpeg.run('-i', 'video.mp4', '-i', 'audio.mp3', '-c:v', 'copy', '-c:a', 'aac', '-map', '0:v:0', '-map', '1:a:0', 'output.mp4');
-const data = ffmpeg.FS('readFile', 'output.mp4');
-                    </pre>
-                </div>
-                <p class="text-xs text-muted">
-                    تم تطوير الواجهة باستخدام Tailwind CSS وأيقونات Lucide لتوفير تجربة مستخدم عصرية وممتازة.
-                </p>
+            <div class="control-group">
+                <label style="color: #ffb300; font-weight: bold;">📸 خط المونتاج الزمني للمنتجات:</label>
+                <input type="file" id="product-input" accept="image/*" multiple>
+                <table class="image-timeline-table" id="imagesTable">
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>اسم المنتج</th>
+                            <th>السعر / العرض</th>
+                            <th>المدة (ث)</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="imagesList"></tbody>
+                </table>
+                <div style="margin-top: 8px; font-size: 12px; color: #888;">* إجمالي مدة الفيديو الكلية: <span id="total-duration-lbl" style="color:var(--accent-color); font-weight:bold;">0</span> ثانية.</div>
             </div>
 
-            <button onclick="toggleModal('info-modal')" class="w-full py-2.5 bg-white/10 hover:bg-white/15 rounded-xl text-xs font-bold transition-all">
-                إغلاق النافذة
-            </button>
+            <div class="control-group">
+                <label>رفع لوجو البراند الثابت (لوجو Muscles):</label>
+                <input type="file" id="logo-input" accept="image/*">
+            </div>
+
+            <div class="control-group">
+                <label>رفع الموسيقى الخلفية (MP3):</label>
+                <input type="file" id="audio-input" accept="audio/*">
+            </div>
+
+            <div class="control-group">
+                <label style="color: #ffb300; font-weight: bold;">⏱️ قص جزء من الأغنية (شريط مزدوج النقاط):</label>
+                <div style="font-size: 11px; color:#aaa; margin-bottom:5px;">البداية: <span id="trim-start-lbl">0</span>s | النهاية: <span id="trim-end-lbl">10</span>s</div>
+                <div class="audio-trimmer-container">
+                    <input type="range" id="audio-start-slider" class="audio-slider" min="0" max="180" value="0">
+                    <input type="range" id="audio-end-slider" class="audio-slider" min="0" max="180" value="10">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>اختر تأثير حركة المنتج (Animation Effect):</label>
+                <select id="video-effect">
+                    <option value="none">1. تأثير ثابت بدون حركة (Static Layout 🔒)</option>
+                    <option value="neon" selected>2. نبض ضوئي ليزر كثيف (Neon Glow Pulse 🔥)</option>
+                    <option value="zoom">3. تكبير سينمائي نبضي (Cinematic Zoom)</option>
+                    <option value="slide">4. دخول مرن من اليمين (Smooth Slide In)</option>
+                    <option value="shake">5. اهتزاز رياضي عنيف (Action Shake)</option>
+                    <option value="glitch">6. تأثير التشويش الإلكتروني (Cyber Glitch)</option>
+                    <option value="rotate3d">7. دوران تأرجحي ثلاثي الأبعاد (3D Swing)</option>
+                    <option value="float">8. طفو هيدروليكي لأعلى وأسفل (Float Up-Down)</option>
+                    <option value="bounce">9. ارتداد مطاطي رياضي (Elastic Bounce)</option>
+                    <option value="strobe">10. وميض إضاءة الفلاش (Strobe Flash)</option>
+                    <option value="flicker">11. ذبذبة رعب سينمائية (Horror Flicker)</option>
+                    <option value="rgbsplit">12. انقسام ثلاثي الألوان (RGB Split chromatic)</option>
+                    <option value="vhs">13. فلتر كاميرات قديمة ريترو (Retro VHS)</option>
+                    <option value="vignette">14. تظليل الأطراف الدرامي (Dramatic Vignette)</option>
+                    <option value="gold">15. فلتر التباين الذهبي العالي (High Contrast Gold)</option>
+                    <option value="invert">16. الألوان العكسية السيبرانية (Invert Cyberpunk)</option>
+                    <option value="mono">17. الجيم الكلاسيكي الأبيض والأسود (Monochrome Gym)</option>
+                    <option value="smoke">18. بيئة الدخان والجسيمات (Particle Smoke)</option>
+                    <option value="matrix">19. مطر الجرافيكس المنهمر (Rain Drop Matrix)</option>
+                    <option value="spin">20. دوران حركي ضبابي (Radial Blur Spin)</option>
+                    <option value="speedlines">21. خطوط السرعة والانطلاق الحاد (Anime Speed Lines)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>لون هالة الإضاءة والنصوص والقوالب:</label>
+                <input type="color" id="accent-color-picker" value="#cc0000">
+            </div>
+
+            <div class="control-group">
+                <label>حجم صور المنتجات بالمائة: <span class="range-val" id="product-size-val">100%</span></label>
+                <input type="range" id="product-size-slider" min="30" max="150" value="100">
+            </div>
+
+            <div class="control-group">
+                <label>مكان اللوجو في التصميم (9 اتجاهات):</label>
+                <select id="logo-position">
+                    <option value="top-center">أعلى المنتصف</option>
+                    <option value="top-right" selected>أعلى اليمين</option>
+                    <option value="top-left">أعلى اليسار</option>
+                    <option value="mid-center">المنتصف تماماً</option>
+                    <option value="mid-right">المنتصف يمين</option>
+                    <option value="mid-left">المنتصف يسار</option>
+                    <option value="bottom-center">أسفل المنتصف</option>
+                    <option value="bottom-right">أسفل اليمين</option>
+                    <option value="bottom-left">أسفل اليسار</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>حجم اللوجو المرفوع: <span class="range-val" id="logo-size-val">120px</span></label>
+                <input type="range" id="logo-size-slider" min="30" max="300" value="120">
+            </div>
+
+            <button class="btn-action btn-preview" id="preview-btn">تشغيل / إيقاف بروفا الفيديو الحية 👁️</button>
+            <button class="btn-generate" id="render-btn">تصدير وتحميل فيديو المونتاج النهائي 🎥</button>
+
+            <div class="progress-box" id="progress-box">
+                <label id="progress-text" style="color: #ffb300;">جاري تركيب وتوليد المشاهد والمؤثرات الـ 21...</label>
+                <div style="width: 100%; background: #222; border-radius: 5px; margin-top: 8px;">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-area">
+            <div id="canvas-container">
+                <canvas id="videoCanvas" width="720" height="720"></canvas>
+            </div>
+            <p style="text-align: center; color: #666; margin-top: 15px; font-size: 14px;">
+                * ارفع صور المنتجات وسيتم قراءتها وتحديث لوحة العرض فوراً.
+            </p>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="border-t border-theme py-4 px-6 text-center text-xs text-muted bg-black/20">
-        <p>© ٢٠٢٤ ClipForge-Local. جميع الحقوق محفوظة محلياً على جهازك.</p>
-    </footer>
-
-    <!-- JavaScript logic -->
     <script>
-        // State variables
-        let videoFile = null;
-        let audioFile = null;
-        let selectedMode = 'replace'; // 'replace' or 'mix'
-        let processingInterval = null;
+        const canvas = document.getElementById('videoCanvas');
+        const ctx = canvas.getContext('2d');
 
-        // Initialize Lucide Icons
-        lucide.createIcons();
-
-        // Theme Switcher
-        function setTheme(themeName) {
-            const body = document.body;
-            body.className = 'min-h-screen flex flex-col transition-all duration-300';
-            
-            if (themeName === 'blue') body.classList.add('theme-blue');
-            else if (themeName === 'gold') body.classList.add('theme-gold');
-            else if (themeName === 'black') body.classList.add('theme-black');
-            else if (themeName === 'olive') body.classList.add('theme-olive');
-
-            // Save theme preference
-            localStorage.setItem('clipforge-theme', themeName);
-        }
-
-        // Load theme from localStorage on startup
-        const savedTheme = localStorage.getItem('clipforge-theme');
-        if (savedTheme) {
-            setTheme(savedTheme);
-        }
-
-        // Modal Toggler
-        function toggleModal(modalId) {
-            const modal = document.getElementById(modalId);
-            if (modal.classList.contains('hidden')) {
-                modal.classList.remove('hidden');
-                setTimeout(() => {
-                    modal.classList.remove('opacity-0');
-                }, 50);
-            } else {
-                modal.classList.add('opacity-0');
-                setTimeout(() => {
-                    modal.classList.add('hidden');
-                }, 300);
-            }
-        }
-
-        // Mode Selector (Replace audio vs Mix audio)
-        function setMode(mode) {
-            selectedMode = mode;
-            const replaceBtn = document.getElementById('mode-replace');
-            const mixBtn = document.getElementById('mode-mix');
-
-            if (mode === 'replace') {
-                replaceBtn.className = 'p-2.5 rounded-lg border text-xs font-semibold text-center transition-all bg-white/5 border-[var(--primary)] text-[var(--primary)]';
-                mixBtn.className = 'p-2.5 rounded-lg border text-xs font-semibold text-center transition-all border-theme text-muted hover:bg-white/5';
-                addLog('[نظام] تم تحديد وضع استبدال الصوت بالكامل.');
-            } else {
-                mixBtn.className = 'p-2.5 rounded-lg border text-xs font-semibold text-center transition-all bg-white/5 border-[var(--primary)] text-[var(--primary)]';
-                replaceBtn.className = 'p-2.5 rounded-lg border text-xs font-semibold text-center transition-all border-theme text-muted hover:bg-white/5';
-                addLog('[نظام] تم تحديد وضع دمج وميكساج الصوتين معاً.');
-            }
-        }
-
-        // Handling File Uploads
-        const videoInput = document.getElementById('video-input');
+        const productInput = document.getElementById('product-input');
+        const logoInput = document.getElementById('logo-input');
         const audioInput = document.getElementById('audio-input');
-        const videoFileNameText = document.getElementById('video-file-name');
-        const audioFileNameText = document.getElementById('audio-file-name');
-        const previewPlayer = document.getElementById('preview-player');
-        const playerPlaceholder = document.getElementById('player-placeholder');
-        const videoInfoBadge = document.getElementById('video-info-badge');
-        const processedBadge = document.getElementById('processed-badge');
+        const effectSelect = document.getElementById('video-effect');
+        const colorPicker = document.getElementById('accent-color-picker');
+        const productSizeSlider = document.getElementById('product-size-slider');
+        const productSizeVal = document.getElementById('product-size-val');
+        const logoPositionSelect = document.getElementById('logo-position');
+        const logoSizeSlider = document.getElementById('logo-size-slider');
+        const logoSizeVal = document.getElementById('logo-size-val');
+        const previewBtn = document.getElementById('preview-btn');
+        const renderBtn = document.getElementById('render-btn');
+        const progressBox = document.getElementById('progress-box');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
 
-        // Video Input Change
-        videoInput.addEventListener('change', function(e) {
-            if (e.target.files.length > 0) {
-                videoFile = e.target.files[0];
-                videoFileNameText.innerText = `${videoFile.name} (${(videoFile.size / (1024 * 1024)).toFixed(2)} MB)`;
-                videoFileNameText.classList.add('text-[var(--primary)]', 'font-semibold');
-                
-                // Hide processed badge on new upload
-                processedBadge.classList.add('hidden');
+        const audioStartSlider = document.getElementById('audio-start-slider');
+        const audioEndSlider = document.getElementById('audio-end-slider');
+        const trimStartLbl = document.getElementById('trim-start-lbl');
+        const trimEndLbl = document.getElementById('trim-end-lbl');
 
-                // Set video preview source
-                const fileURL = URL.createObjectURL(videoFile);
-                previewPlayer.src = fileURL;
-                previewPlayer.classList.remove('hidden');
-                playerPlaceholder.classList.add('hidden');
+        let uploadedImages = []; 
+        let imgLogo = new Image();
+        let isLogoLoaded = false;
+        let audioBuffer = null;
+        let audioContext = null;
+        let audioSourceNode = null; 
+        let isPreviewPlaying = false;
+        let isRendering = false; 
+        let accentColor = "#cc0000";
+        let startTime = Date.now();
+        let previewTimeOffset = 0;
+
+        productSizeSlider.oninput = () => { productSizeVal.innerText = productSizeSlider.value + "%"; triggerImmediateDraw(); };
+        logoSizeSlider.oninput = () => { logoSizeVal.innerText = logoSizeSlider.value + "px"; triggerImmediateDraw(); };
+        effectSelect.onchange = () => { triggerImmediateDraw(); };
+        colorPicker.oninput = () => { triggerImmediateDraw(); };
+        logoPositionSelect.onchange = () => { triggerImmediateDraw(); };
+
+        audioStartSlider.oninput = () => {
+            if(parseInt(audioStartSlider.value) >= parseInt(audioEndSlider.value)) { audioStartSlider.value = parseInt(audioEndSlider.value) - 1; }
+            trimStartLbl.innerText = audioStartSlider.value;
+        };
+        audioEndSlider.oninput = () => {
+            if(parseInt(audioEndSlider.value) <= parseInt(audioStartSlider.value)) { audioEndSlider.value = parseInt(audioStartSlider.value) + 1; }
+            trimEndLbl.innerText = audioEndSlider.value;
+        };
+
+        productInput.onchange = e => {
+            const files = e.target.files;
+            let loadedCount = 0;
+            for(let i=0; i<files.length; i++) {
+                const file = files[i];
+                let cleanName = file.name.substring(0, file.name.lastIndexOf('.')).replace(/[_-]/g, ' ').toUpperCase();
                 
-                // Show video details when metadata loaded
-                previewPlayer.onloadedmetadata = function() {
-                    document.getElementById('video-dur').innerText = formatTime(previewPlayer.duration);
-                    document.getElementById('video-res').innerText = `${previewPlayer.videoWidth}x${previewPlayer.videoHeight}`;
-                    videoInfoBadge.classList.remove('hidden');
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    let tempImg = new Image();
+                    tempImg.src = ev.target.result;
+                    tempImg.onload = () => {
+                        uploadedImages.push({ 
+                            img: tempImg, 
+                            name: cleanName, 
+                            price: "السعر: 1850 ج.م", 
+                            duration: 3 
+                        });
+                        loadedCount++;
+                        if (loadedCount === files.length) {
+                            renderImagesTable();
+                            triggerImmediateDraw();
+                        }
+                    };
                 };
-
-                addLog(`[ملف] تم تحميل الفيديو بنجاح: ${videoFile.name}`);
-                checkInputs();
+                reader.readAsDataURL(file);
             }
-        });
+        };
 
-        // Audio Input Change
-        audioInput.addEventListener('change', function(e) {
-            if (e.target.files.length > 0) {
-                audioFile = e.target.files[0];
-                audioFileNameText.innerText = `${audioFile.name} (${(audioFile.size / (1024 * 1024)).toFixed(2)} MB)`;
-                audioFileNameText.classList.add('text-[var(--primary)]', 'font-semibold');
-                
-                // Hide processed badge on new upload
-                processedBadge.classList.add('hidden');
+        function renderImagesTable() {
+            const tbody = document.getElementById('imagesList');
+            tbody.innerHTML = '';
+            let totalDur = 0;
+            uploadedImages.forEach((item, index) => {
+                totalDur += parseFloat(item.duration);
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${item.img.src}"></td>
+                    <td><input type="text" class="table-input" value="${item.name}" data-index="${index}" data-field="name"></td>
+                    <td><input type="text" class="table-input" value="${item.price}" data-index="${index}" data-field="price"></td>
+                    <td><input type="number" class="table-input" value="${item.duration}" min="1" max="10" style="text-align:center;" data-index="${index}" data-field="duration"></td>
+                    <td><button style="background:#cc0000; color:white; border:none; border-radius:4px; padding:4px 8px; cursor:pointer;" onclick="deleteImage(${index})">X</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+            document.getElementById('total-duration-lbl').innerText = totalDur;
 
-                addLog(`[ملف] تم تحميل ملف الصوت بنجاح: ${audioFile.name}`);
-                checkInputs();
-            }
-        });
+            tbody.querySelectorAll('.table-input').forEach(input => {
+                input.oninput = (e) => {
+                    const idx = e.target.getAttribute('data-index');
+                    const field = e.target.getAttribute('data-field');
+                    if(field === 'duration') {
+                        uploadedImages[idx].duration = parseFloat(e.target.value) || 1;
+                        let total = 0; uploadedImages.forEach(img => total += img.duration);
+                        document.getElementById('total-duration-lbl').innerText = total;
+                    } else {
+                        uploadedImages[idx][field] = e.target.value;
+                    }
+                    triggerImmediateDraw();
+                };
+            });
+        }
 
-        // Enable / Disable Process Button based on inputs
-        function checkInputs() {
-            const processBtn = document.getElementById('process-btn');
-            const processWarning = document.getElementById('process-warning');
+        window.deleteImage = (index) => {
+            uploadedImages.splice(index, 1);
+            renderImagesTable();
+            triggerImmediateDraw();
+        };
+
+        logoInput.onchange = e => {
+            const reader = new FileReader();
+            reader.onload = ev => { 
+                imgLogo.src = ev.target.result; 
+                imgLogo.onload = () => { isLogoLoaded = true; triggerImmediateDraw(); } 
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        audioInput.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const arrayBuffer = await file.arrayBuffer();
+            audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
             
-            if (videoFile && audioFile) {
-                processBtn.disabled = false;
-                processBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                processWarning.classList.add('hidden');
+            let maxDuration = Math.floor(audioBuffer.duration);
+            audioStartSlider.max = maxDuration;
+            audioEndSlider.max = maxDuration;
+            audioEndSlider.value = Math.min(maxDuration, 15);
+            trimEndLbl.innerText = audioEndSlider.value;
+        };
+
+        function getCurrentTimelineNode(timeMs) {
+            if (uploadedImages.length === 0) return null;
+            let totalDurationSeconds = parseFloat(document.getElementById('total-duration-lbl').innerText || 0);
+            if(totalDurationSeconds === 0) return null;
+            let currentSec = (timeMs / 1000) % totalDurationSeconds;
+            let accumulatedSec = 0;
+            for (let i = 0; i < uploadedImages.length; i++) {
+                accumulatedSec += uploadedImages[i].duration;
+                if (currentSec <= accumulatedSec) { return uploadedImages[i]; }
+            }
+            return uploadedImages[uploadedImages.length - 1];
+        }
+
+        function triggerImmediateDraw() {
+            if (!isPreviewPlaying && !isRendering) {
+                drawScene(previewTimeOffset);
+            }
+        }
+
+        function hexToRgba(hex, alpha) {
+            hex = hex.replace('#', '');
+            let r = parseInt(hex.substring(0, 2), 16);
+            let g = parseInt(hex.substring(2, 4), 16);
+            let b = parseInt(hex.substring(4, 6), 16);
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+
+        // =========================================================
+        // محرك الرسم والجرافيكس المصلح والمعدل للأخطاء الإحداثية
+        // =========================================================
+        function drawScene(timeElapsed) {
+            accentColor = colorPicker.value;
+            document.documentElement.style.setProperty('--accent-color', accentColor);
+
+            let effect = effectSelect.value;
+
+            ctx.filter = "none";
+            if (effect === 'vhs') ctx.filter = "contrast(120%) saturate(80%) sepia(20%)";
+            else if (effect === 'gold') ctx.filter = "contrast(150%) hue-rotate(15deg) saturate(130%)";
+            else if (effect === 'invert') ctx.filter = "invert(100%) hue-rotate(180deg)";
+            else if (effect === 'mono') ctx.filter = "grayscale(100%) contrast(140%)";
+
+            if (effect === 'strobe' && Math.floor(timeElapsed / 60) % 2 === 0) { ctx.fillStyle = '#ffffff'; } 
+            else if (effect === 'flicker' && Math.floor(timeElapsed / 120) % 3 === 0) { ctx.fillStyle = '#151515'; } 
+            else { ctx.fillStyle = '#080808'; }
+            ctx.fillRect(0, 0, 720, 720);
+
+            // الشبكة الهندسية الخلفية
+            ctx.strokeStyle = 'rgba(255,255,255,0.015)'; ctx.lineWidth = 1;
+            for(let i=0; i<720; i+=24) {
+                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 720); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(720, i); ctx.stroke();
+            }
+
+            // هالة ضوء نيون النبض الكثيف (مُصلح)
+            let glowRadius = 340 + 25 * Math.sin(timeElapsed * 0.006);
+            let bgGlow = ctx.createRadialGradient(360, 320, 40, 360, 320, glowRadius);
+            bgGlow.addColorStop(0, hexToRgba(accentColor, effect === 'neon' ? 0.45 : 0.25));
+            bgGlow.addColorStop(1, 'transparent');
+            ctx.fillStyle = bgGlow; ctx.fillRect(0, 0, 720, 720);
+
+            if (effect === 'smoke') {
+                ctx.fillStyle = hexToRgba(accentColor, 0.05);
+                for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(Math.sin(timeElapsed*0.002+k)*360+360, 200+k*60, 60+k*10, 0, Math.PI*2); ctx.fill(); }
+            } else if (effect === 'matrix') {
+                ctx.fillStyle = accentColor;
+                for (let m = 0; m < 10; m++) { ctx.fillRect(m * 75, (timeElapsed * 0.3 + m * 90) % 550, 2, 25); }
+            } else if (effect === 'speedlines') {
+                ctx.strokeStyle = hexToRgba('#ffffff', 0.15); ctx.lineWidth = 2;
+                for(let l=0; l<15; l++) { let lx = (l * 65 + timeElapsed * 0.5) % 720; ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx - 40, 560); ctx.stroke(); }
+            }
+
+            // رسم المنتجات مع الحركات المصححة
+            drawTimelineProducts(timeElapsed);
+
+            // رسم اللوجو الثابت بناء على إحداثيات الصفحة وليس مصفوفة تحويل المنتج
+            if (isLogoLoaded) {
+                ctx.save();
+                let logoSize = parseInt(logoSizeSlider.value); let pos = logoPositionSelect.value;
+                let lx = 360 - (logoSize/2), ly = 40;
+
+                if (pos === "top-right") { lx = 720 - logoSize - 40; ly = 40; }
+                else if (pos === "top-left") { lx = 40; ly = 40; }
+                else if (pos === "mid-center") { lx = 360 - (logoSize/2); ly = 320 - (logoSize/2); }
+                else if (pos === "mid-right") { lx = 720 - logoSize - 40; ly = 320 - (logoSize/2); }
+                else if (pos === "mid-left") { lx = 40; ly = 320 - (logoSize/2); }
+                else if (pos === "bottom-center") { lx = 360 - (logoSize/2); ly = 540 - logoSize; }
+                else if (pos === "bottom-right") { lx = 720 - logoSize - 40; ly = 540 - logoSize; }
+                else if (pos === "bottom-left") { lx = 40; ly = 540 - logoSize; }
+
+                ctx.shadowColor = accentColor; ctx.shadowBlur = 8;
+                ctx.drawImage(imgLogo, lx, ly, logoSize, logoSize);
+                ctx.restore();
+            }
+
+            drawDynamicTexts(timeElapsed);
+        }
+
+        // محرك المونتاج المصحح لفصل الـ Coordinate Transforms عن الصور
+        function drawTimelineProducts(timeMs) {
+            if (uploadedImages.length === 0) {
+                ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
+                ctx.fillRect(50, 240, 620, 180);
+                ctx.strokeStyle = accentColor; ctx.lineWidth = 2; ctx.strokeRect(50, 240, 620, 180);
+                ctx.font = "bold 26px Segoe UI"; ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
+                ctx.fillText("🏋️ MUSCLES CENTER STUDIO 🏋️", 360, 305);
+                ctx.font = "18px Segoe UI"; ctx.fillStyle = "#888";
+                ctx.fillText("في انتظار رفع المنتجات لبدء التصميم والمونتاج...", 360, 360);
+                return;
+            }
+
+            let totalDurationSeconds = parseFloat(document.getElementById('total-duration-lbl').innerText || 0);
+            if(totalDurationSeconds === 0) return;
+            
+            let currentSec = (timeMs / 1000) % totalDurationSeconds;
+            let accumulatedSec = 0;
+            let currentNode = null;
+            let currentIndex = -1;
+
+            for (let i = 0; i < uploadedImages.length; i++) {
+                let start = accumulatedSec;
+                let end = accumulatedSec + uploadedImages[i].duration;
+                if (currentSec >= start && currentSec < end) {
+                    currentNode = uploadedImages[i];
+                    currentIndex = i;
+                    break;
+                }
+                accumulatedSec += uploadedImages[i].duration;
+            }
+
+            if (!currentNode) {
+                currentNode = uploadedImages[uploadedImages.length - 1];
+                currentIndex = uploadedImages.length - 1;
+            }
+
+            let nextIndex = (currentIndex + 1) % uploadedImages.length;
+            let nextNode = uploadedImages[nextIndex];
+
+            let effect = effectSelect.value;
+            let baseScale = productSizeSlider.value / 100;
+            let timeInCurrent = currentSec - (accumulatedSec - currentNode.duration); 
+            let currentDuration = currentNode.duration;
+            let crossFadeTime = 0.8; 
+
+            let currentAlpha = 1.0;
+            let nextAlpha = 0.0;
+
+            if (timeInCurrent > (currentDuration - crossFadeTime)) {
+                let fadeOutProgress = (timeInCurrent - (currentDuration - crossFadeTime)) / crossFadeTime;
+                currentAlpha = 1.0 - fadeOutProgress;
+                nextAlpha = fadeOutProgress;
+            }
+
+            // رسم الصورة الحالية بالحركة المصححة في مركز الـ Canvas الصحيح
+            if (currentAlpha > 0) {
+                ctx.save();
+                ctx.globalAlpha = currentAlpha;
+                ctx.translate(360, 320); // التوجيه لمركز الرسم الفعلي
+                applyAnimationTransform(effect, timeMs, currentNode, baseScale);
+                drawSingleImage(currentNode.img, effect);
+                ctx.restore();
+            }
+
+            // رسم الصورة التالية المتداخلة بالـ Fade الناعم مع تصفير الإحداثيات
+            if (nextAlpha > 0) {
+                ctx.save();
+                ctx.globalAlpha = nextAlpha;
+                ctx.translate(360, 320); 
+                applyAnimationTransform(effect, timeMs + 100, nextNode, baseScale); 
+                drawSingleImage(nextNode.img, effect);
+                ctx.restore();
+            }
+        }
+
+        // تطبيق التحويلات الحركية الـ 21 المصححة قطعيًا لمنع الـ Off-screen الـ Crash
+        function applyAnimationTransform(effect, timeMs, node, baseScale) {
+            let scale = baseScale;
+            let translateX = 0;
+            let translateY = 0;
+            let rotationAngle = 0;
+
+            if (effect === 'none') {
+                translateX = 0; translateY = 0; rotationAngle = 0;
+            } else if (effect === 'zoom') { 
+                scale *= 0.95 + 0.08 * Math.sin(timeMs * 0.005); 
+            } else if (effect === 'slide') {
+                let prog = Math.min((timeMs % (node.duration * 1000)) / 800, 1);
+                let easeOut = 1 - Math.pow(1 - prog, 4); translateX = (1 - easeOut) * 500;
+            } else if (effect === 'shake') {
+                if (Math.floor(timeMs / 80) % 2 === 0) { translateX = (Math.random() - 0.5) * 18; translateY = (Math.random() - 0.5) * 18; }
+            } else if (effect === 'rotate3d') { rotationAngle = 0.08 * Math.sin(timeMs * 0.004); } 
+            else if (effect === 'float') { translateY = 15 * Math.sin(timeMs * 0.003); } 
+            else if (effect === 'bounce') {
+                let bounceProg = Math.abs(Math.sin(timeMs * 0.004)); translateY = -30 * bounceProg; scale *= 1 + (1 - bounceProg) * 0.05;
+            } else if (effect === 'glitch') {
+                if (Math.floor(timeMs / 150) % 3 === 0) {
+                    translateX = (Math.random() - 0.5) * 30;
+                }
+            } else if (effect === 'heartbeat') {
+                scale *= (timeMs % 800 < 150 || (timeMs % 800 > 250 && timeMs % 800 < 400)) ? 1.08 : 0.98;
+            } else if (effect === 'spin') { ctx.rotate(timeMs * 0.001); }
+
+            ctx.translate(translateX, translateY);
+            ctx.rotate(rotationAngle);
+            ctx.scale(scale, scale);
+        }
+
+        function drawSingleImage(activeImg, effect) {
+            const imgRatio = activeImg.width / activeImg.height;
+            let dW = 420; let dH = 420 / imgRatio;
+            if (dH > 420) { dH = 420; dW = 420 * imgRatio; }
+            
+            // حقن تشعيع النيون الكثيف والواضح والمصلح حول المنتج (إيفكت 2 ليزر كثيف)
+            if (effect === 'neon') {
+                ctx.shadowColor = accentColor;
+                ctx.shadowBlur = 45 + 20 * Math.sin(Date.now() * 0.008);
+                ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
             } else {
-                processBtn.disabled = true;
-                processBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                processWarning.classList.remove('hidden');
+                ctx.shadowColor = 'black'; ctx.shadowBlur = 20;
             }
-        }
 
-        // Format duration helper
-        function formatTime(seconds) {
-            const mins = Math.floor(seconds / 60);
-            const secs = Math.floor(seconds % 60);
-            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-        }
-
-        // Terminal Log helper
-        function addLog(message) {
-            const logBox = document.getElementById('terminal-log');
-            const logLine = document.createElement('div');
-            const time = new Date().toLocaleTimeString('ar-EG', { hour12: false });
-            logLine.innerHTML = `<span class="text-zinc-500">[${time}]</span> ${message}`;
-            logBox.appendChild(logLine);
-            logBox.scrollTop = logBox.scrollHeight;
-        }
-
-        function clearLogs() {
-            const logBox = document.getElementById('terminal-log');
-            logBox.innerHTML = '<div class="text-zinc-500">[نظام] تم تفريغ السجل. بانتظار العمليات الجديدة...</div>';
-        }
-
-        // Simulate FFmpeg.wasm Processing Pipeline
-        function startProcessing() {
-            if (!videoFile || !audioFile) return;
-
-            // Hide processed badge at start of new processing
-            processedBadge.classList.add('hidden');
-
-            // Reset UI for processing
-            const processBtn = document.getElementById('process-btn');
-            const progressBar = document.getElementById('progress-bar');
-            const progressPercent = document.getElementById('progress-percent');
-            const processStatus = document.getElementById('process-status');
-            const downloadBox = document.getElementById('download-box');
-            const downloadBtn = document.getElementById('download-btn');
-            const downloadIcon = document.getElementById('download-icon');
-            const downloadStatusText = document.getElementById('download-status-text');
-
-            processBtn.disabled = true;
-            processBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            if (effect === 'rgbsplit') {
+                ctx.save();
+                ctx.globalCompositeOperation = "screen";
+                ctx.drawImage(activeImg, -dW/2 - 8, -dH/2, dW, dH);
+                ctx.drawImage(activeImg, -dW/2 + 8, -dH/2, dW, dH);
+                ctx.restore();
+            }
             
-            // Keep download button disabled and hidden/muted during processing
-            downloadBox.classList.add('opacity-50');
-            downloadBtn.classList.add('pointer-events-none', 'opacity-50');
-            downloadBtn.classList.remove('bg-[var(--primary)]', 'hover:bg-[var(--primary-hover)]');
-            downloadIcon.classList.add('text-muted');
-            downloadIcon.classList.remove('animate-bounce');
-            downloadBtn.removeAttribute('href');
-            downloadStatusText.innerText = 'جاري المعالجة... يرجى الانتظار';
+            ctx.drawImage(activeImg, -dW/2, -dH/2, dW, dH);
+            ctx.shadowBlur = 0; // تصفير دائم لحماية بقية الإطارات
+        }
 
-            let progress = 0;
-            let elapsedSeconds = 0;
-            progressBar.style.width = '0%';
-            progressPercent.innerText = '0%';
-            processStatus.innerText = 'جاري التهيئة...';
+        function drawDynamicTexts(timeMs) {
+            ctx.fillStyle = 'rgba(14,14,14,0.94)'; ctx.fillRect(40, 580, 640, 110);
+            ctx.strokeStyle = accentColor; ctx.lineWidth = 3; ctx.strokeRect(40, 580, 640, 110);
 
-            addLog('[FFmpeg] جاري تحميل مكتبة ffmpeg.wasm الأساسية...');
+            let currentNode = getCurrentTimelineNode(timeMs);
+            if (!currentNode) return;
+
+            let totalDurationSeconds = parseFloat(document.getElementById('total-duration-lbl').innerText || 0);
+            if(totalDurationSeconds === 0) return;
+            let currentSec = (timeMs / 1000) % totalDurationSeconds;
+            let accumulatedSec = 0;
+            for (let i = 0; i < uploadedImages.length; i++) {
+                if (uploadedImages[i] === currentNode) break;
+                accumulatedSec += uploadedImages[i].duration;
+            }
+
+            let activeName = currentNode.name;
+            let activePrice = currentNode.price;
+
+            let textAlpha = 1.0;
+            let timeInCurrent = currentSec - accumulatedSec;
+            let crossFadeTime = 0.8;
+
+            if (timeInCurrent > (currentNode.duration - crossFadeTime)) {
+                let fadeProg = (timeInCurrent - (currentNode.duration - crossFadeTime)) / crossFadeTime;
+                textAlpha = 1.0 - fadeProg;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = textAlpha;
+            ctx.font = "bold 28px Segoe UI"; ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
+            ctx.fillText(activeName.toUpperCase(), 360, 622);
+            ctx.font = "bold 22px Segoe UI"; ctx.fillStyle = accentColor;
+            ctx.fillText(activePrice, 360, 665);
+            ctx.restore();
+        }
+
+        function loop() {
+            let timeElapsed = isPreviewPlaying ? (Date.now() - startTime + previewTimeOffset) : previewTimeOffset;
             
-            // Timer
-            const timerInterval = setInterval(() => {
-                elapsedSeconds++;
-                document.getElementById('time-elapsed').innerText = `الوقت المنقضي: ${elapsedSeconds}ث`;
-            }, 1000);
-
-            // Simulated FFmpeg processing steps
-            setTimeout(() => {
-                addLog('[FFmpeg] تم تحميل المكتبة بنجاح بنسبة 100%');
-                addLog(`[FFmpeg] جاري قراءة ملف الفيديو: ${videoFile.name}`);
-                progress = 15;
-                updateProgress(progress, 'جاري معالجة الفيديو...');
-
-                setTimeout(() => {
-                    addLog(`[FFmpeg] جاري قراءة ملف الصوت: ${audioFile.name}`);
-                    progress = 30;
-                    updateProgress(progress, 'جاري دمج المسارات الصوتية...');
-
-                    setTimeout(() => {
-                        const volumeVal = document.getElementById('volume-slider').value / 100;
-                        addLog(`[FFmpeg] تشغيل الأمر: ffmpeg -i input.mp4 -i input.mp3 -filter_complex "[1:a]volume=${volumeVal}[a1]" -map 0:v -map [a1] -c:v copy -shortest output.mp4`);
-                        progress = 55;
-                        updateProgress(progress, 'تطبيق الفلاتر والمزامنة...');
-
-                        // Progress simulation loop
-                        processingInterval = setInterval(() => {
-                            if (progress < 90) {
-                                progress += Math.floor(Math.random() * 8) + 2;
-                                if (progress > 90) progress = 90;
-                                updateProgress(progress, 'جاري كتابة ملف التصدير النهائي...');
-                                addLog(`[FFmpeg] جاري تشفير الإطارات... نسبة الإنجاز: ${progress}%`);
-                            } else {
-                                clearInterval(processingInterval);
-                                
-                                // Finalize
-                                setTimeout(() => {
-                                    progress = 100;
-                                    updateProgress(progress, 'اكتملت المعالجة بنجاح!');
-                                    addLog('[FFmpeg] تم إنشاء ملف output.mp4 بنجاح وبدون أخطاء.');
-                                    addLog('[نظام] جاري تحميل المعاينة للمشغل...');
-                                    clearInterval(timerInterval);
-
-                                    // Create processed URL (using the uploaded video file as mock output)
-                                    const processedURL = URL.createObjectURL(videoFile);
-
-                                    // Update preview player source with processed video
-                                    previewPlayer.src = processedURL;
-                                    
-                                    // Wait until the preview player can play the new video before enabling download
-                                    previewPlayer.oncanplay = function() {
-                                        // Enable Download UI
-                                        downloadBox.classList.remove('opacity-50');
-                                        downloadBtn.classList.remove('pointer-events-none', 'opacity-50');
-                                        downloadBtn.classList.add('bg-[var(--primary)]', 'hover:bg-[var(--primary-hover)]');
-                                        downloadIcon.classList.remove('text-muted');
-                                        downloadIcon.classList.add('text-[var(--primary)]', 'animate-bounce');
-                                        downloadBtn.href = processedURL;
-                                        downloadStatusText.innerText = 'الملف المعالج جاهز للتحميل الآن!';
-
-                                        // Show the processed badge on the video player
-                                        processedBadge.classList.remove('hidden');
-                                        
-                                        addLog('[نظام] تم تحميل المعاينة بنجاح. الملف جاهز الآن للمشاهدة والتحميل.');
-
-                                        // Clean up handler
-                                        previewPlayer.oncanplay = null;
-                                    };
-
-                                    // Re-enable process button
-                                    processBtn.disabled = false;
-                                    processBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                                }, 1000);
-                            }
-                        }, 400);
-
-                    }, 1200);
-                }, 1000);
-            }, 1200);
+            if (isPreviewPlaying) {
+                let totalDurationMs = parseFloat(document.getElementById('total-duration-lbl').innerText || 0) * 1000;
+                if (totalDurationMs > 0 && timeElapsed >= totalDurationMs) {
+                    previewTimeOffset = 0;
+                    startTime = Date.now();
+                    if (audioSourceNode) { try { audioSourceNode.stop(); } catch(e){} }
+                    if(audioBuffer && audioContext) {
+                        audioSourceNode = audioContext.createBufferSource();
+                        audioSourceNode.buffer = audioBuffer;
+                        audioSourceNode.connect(audioContext.destination);
+                        audioSourceNode.start(0, parseFloat(audioStartSlider.value), totalDurationMs/1000);
+                    }
+                    timeElapsed = 0; 
+                }
+            }
+            drawScene(timeElapsed);
+            animationFrameId = requestAnimationFrame(loop);
         }
+        loop();
 
-        function updateProgress(percent, statusText) {
-            const progressBar = document.getElementById('progress-bar');
-            const progressPercent = document.getElementById('progress-percent');
-            const processStatus = document.getElementById('process-status');
+        previewBtn.onclick = () => {
+            if (uploadedImages.length === 0) { alert('برجاء رفع منتجات أولاً لعمل البروفا حية!'); return; }
+            
+            if (!isPreviewPlaying) {
+                isPreviewPlaying = true;
+                startTime = Date.now();
+                previewBtn.innerText = "⏸️ إيقاف بروفا الفيديو الحية مؤقتاً";
+                previewBtn.style.backgroundColor = "#e65100";
 
-            progressBar.style.width = `${percent}%`;
-            progressPercent.innerText = `${percent}%`;
-            processStatus.innerText = statusText;
-        }
+                if (audioBuffer && audioContext) {
+                    if (audioContext.state === 'suspended') { audioContext.resume(); }
+                    audioSourceNode = audioContext.createBufferSource();
+                    audioSourceNode.buffer = audioBuffer;
+                    audioSourceNode.connect(audioContext.destination);
+                    
+                    let trimStart = parseFloat(audioStartSlider.value) + (previewTimeOffset / 1000);
+                    let totalDuration = parseFloat(document.getElementById('total-duration-lbl').innerText);
+                    let remainingTime = totalDuration - (previewTimeOffset / 1000);
+
+                    if(remainingTime > 0) {
+                        audioSourceNode.start(0, trimStart, remainingTime);
+                    } else {
+                        previewTimeOffset = 0;
+                        audioSourceNode.start(0, parseFloat(audioStartSlider.value), totalDuration);
+                    }
+                }
+            } else {
+                isPreviewPlaying = false;
+                previewTimeOffset += Date.now() - startTime;
+                previewBtn.innerText = "تشغيل / إيقاف بروفا الفيديو الحية 👁️";
+                previewBtn.style.backgroundColor = "#1565c0";
+                
+                if (audioSourceNode) {
+                    try { audioSourceNode.stop(); } catch(e){}
+                    audioSourceNode.disconnect();
+                }
+                let totalDurationMs = parseFloat(document.getElementById('total-duration-lbl').innerText || 0) * 1000;
+                if (previewTimeOffset >= totalDurationMs) { previewTimeOffset = 0; }
+            }
+        };
+
+        renderBtn.onclick = async () => {
+            if (uploadedImages.length === 0) { alert('برجاء رفع منتجات أولاً!'); return; }
+            if(isPreviewPlaying) { previewBtn.click(); }
+
+            cancelAnimationFrame(animationFrameId);
+            renderBtn.disabled = true;
+            progressBox.style.display = 'block';
+
+            const fps = 30;
+            const duration = parseFloat(document.getElementById('total-duration-lbl').innerText);
+            const totalFrames = fps * duration;
+            
+            const chunks = [];
+            const stream = canvas.captureStream(fps); 
+            
+            if (audioBuffer && audioContext) {
+                const audioStreamDestination = audioContext.createMediaStreamDestination();
+                const bufferSource = audioContext.createBufferSource();
+                bufferSource.buffer = audioBuffer;
+                const trimStart = parseFloat(audioStartSlider.value);
+                
+                bufferSource.connect(audioStreamDestination);
+                const audioTracks = audioStreamDestination.stream.getAudioTracks();
+                if(audioTracks.length > 0) { stream.addTrack(audioTracks[0]); }
+                
+                bufferSource.start(0, trimStart, duration);
+            }
+
+            const mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+            mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+            
+            mediaRecorder.onstop = () => {
+                const blob = new Blob(chunks, { type: 'video/mp4' });
+                const videoURL = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = videoURL;
+                a.download = uploadedImages[0].name.replace(/ /g, "_") + '_Campaign_Ultra.mp4';
+                a.click();
+
+                renderBtn.disabled = false;
+                progressBox.style.display = 'none';
+                progressBar.style.width = '0%';
+                previewTimeOffset = 0;
+                startTime = Date.now();
+                loop();
+            };
+
+            mediaRecorder.start();
+
+            let currentFrame = 0;
+            function renderVideoFrame() {
+                if (currentFrame <= totalFrames) {
+                    let fakeTime = (currentFrame / fps) * 1000;
+                    drawScene(fakeTime);
+
+                    let percent = Math.floor((currentFrame / totalFrames) * 100);
+                    progressBar.style.width = percent + '%';
+                    progressText.innerText = `جاري معالجة وتصدير فيديو المونتاج المطور بدقة: ${percent}%`;
+
+                    currentFrame++;
+                    setTimeout(renderVideoFrame, 1000 / fps);
+                } else {
+                    mediaRecorder.stop();
+                }
+            }
+            renderVideoFrame();
+        };
     </script>
 </body>
 </html>
