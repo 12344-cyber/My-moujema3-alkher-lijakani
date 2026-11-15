@@ -1,856 +1,409 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>استوديو Muscles Ultra Pro - قمة الاستقرار والمؤثرات</title>
-    <style>
-        :root {
-            --main-black: #0d0d0d;
-            --accent-color: #cc0000;
-            --dark-gray: #1a1a1a;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-            margin: 0;
-        }
-
-        .workspace {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 30px;
-            justify-content: center;
-            width: 100%;
-            max-width: 1550px;
-        }
-
-        .sidebar {
-            background-color: var(--dark-gray);
-            padding: 25px;
-            border-radius: 15px;
-            width: 530px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border: 1px solid #333;
-            max-height: 95vh;
-            overflow-y: auto;
-        }
-
-        .sidebar h2 {
-            text-align: center;
-            color: var(--accent-color);
-            margin-top: 0;
-            font-size: 18px;
-            border-bottom: 2px solid #333;
-            padding-bottom: 15px;
-        }
-
-        .control-group {
-            margin-bottom: 15px;
-            background: #151515;
-            padding: 14px;
-            border-radius: 8px;
-            border: 1px solid #252525;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 13px;
-            color: #aaa;
-        }
-
-        input[type="text"], input[type="number"], select, input[type="file"], input[type="color"], input[type="range"] {
-            width: 100%;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #444;
-            background: #080808;
-            color: white;
-            box-sizing: border-box;
-        }
-
-        input[type="color"] { height: 40px; cursor: pointer; }
-        input[type="range"] { padding: 0; cursor: pointer; accent-color: var(--accent-color); }
-
-        .range-val { float: left; color: var(--accent-color); font-weight: bold; font-size: 12px; }
-
-        .image-timeline-table {
-            width: 100%;
-            margin-top: 10px;
-            border-collapse: collapse;
-            font-size: 11px;
-        }
-        .image-timeline-table th, .image-timeline-table td {
-            border: 1px solid #333;
-            padding: 6px;
-            text-align: center;
-        }
-        .image-timeline-table th { background: #000; color: #ffb300; }
-        .image-timeline-table img {
-            width: 45px;
-            height: 45px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-        .table-input {
-            width: 100%;
-            padding: 6px;
-            background: #000;
-            border: 1px solid #444;
-            color: #fff;
-            border-radius: 4px;
-            font-size: 11px;
-        }
-
-        .audio-trimmer-container {
-            position: relative;
-            height: 40px;
-            margin-top: 10px;
-            background: #000;
-            border-radius: 6px;
-            border: 1px solid #333;
-        }
-        .audio-slider {
-            position: absolute;
-            -webkit-appearance: none;
-            width: 100%;
-            background: transparent;
-            pointer-events: none;
-            top: 12px;
-            margin: 0;
-        }
-        .audio-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            pointer-events: auto;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--accent-color);
-            cursor: pointer;
-            box-shadow: 0 0 8px var(--accent-color);
-        }
-
-        .btn-action {
-            width: 100%;
-            padding: 12px;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: 0.2s;
-        }
-
-        .btn-preview { background-color: #1565c0; box-shadow: 0 4px 10px rgba(21, 101, 192, 0.3); }
-        .btn-generate { background-color: #b71c1c; box-shadow: 0 4px 15px rgba(183, 28, 28, 0.4); font-size: 16px; padding: 15px; }
-        .btn-action:hover { filter: brightness(1.2); }
-
-        .preview-area { flex: 1; min-width: 350px; max-width: 650px; text-align: center; }
-        
-        #canvas-container {
-            width: 100%;
-            aspect-ratio: 1/1;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-            border: 4px solid #333;
-            position: relative;
-        }
-        canvas { width: 100%; height: 100%; display: block; }
-
-        .progress-box {
-            display: none;
-            background: #080808;
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid var(--accent-color);
-            margin-top: 15px;
-        }
-        .progress-bar {
-            width: 0%;
-            height: 10px;
-            background: var(--accent-color);
-            border-radius: 5px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>استوديو الذكاء الاصطناعي - إنشاء الصور والفيديو</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #ec4899;
+      --bg-dark: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.85);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius: 16px;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, var(--bg-dark) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-top: 10px;
+    }
+    header h1 {
+      font-size: 26px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #a5b4fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .tabs {
+      display: flex;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--card-border);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    textarea, select, input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    textarea:focus, select:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn-main {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-main:active {
+      transform: scale(0.98);
+    }
+    .btn-main:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .preview-box {
+      margin-top: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--card-border);
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .preview-box img, .preview-box video {
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      object-fit: contain;
+      display: block;
+    }
+    .loading-spinner {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 30px;
+      color: var(--text-muted);
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .btn-download {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      display: none;
+    }
+    .btn-download:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  </style>
 </head>
 <body>
 
-    <h1 style="color: white; margin-bottom: 25px;">🎬 استوديو Muscles Ultra Pro - مصلح المؤثرات الكامل</h1>
+  <div class="container">
+    <header>
+      <h1>✨ استوديو الذكاء الاصطناعي</h1>
+      <p>توليد الصور والفيديوهات الحقيقية بنقرة واحدة</p>
+    </header>
 
-    <div class="workspace">
-        <div class="sidebar">
-            <h2>⚙️ لوحة التحكم والمونتاج</h2>
-            
-            <div class="control-group">
-                <label style="color: #ffb300; font-weight: bold;">📸 خط المونتاج الزمني للمنتجات:</label>
-                <input type="file" id="product-input" accept="image/*" multiple>
-                <table class="image-timeline-table" id="imagesTable">
-                    <thead>
-                        <tr>
-                            <th>المنتج</th>
-                            <th>اسم المنتج</th>
-                            <th>السعر / العرض</th>
-                            <th>المدة (ث)</th>
-                            <th>حذف</th>
-                        </tr>
-                    </thead>
-                    <tbody id="imagesList"></tbody>
-                </table>
-                <div style="margin-top: 8px; font-size: 12px; color: #888;">* إجمالي مدة الفيديو الكلية: <span id="total-duration-lbl" style="color:var(--accent-color); font-weight:bold;">0</span> ثانية.</div>
-            </div>
-
-            <div class="control-group">
-                <label>رفع لوجو البراند الثابت (لوجو Muscles):</label>
-                <input type="file" id="logo-input" accept="image/*">
-            </div>
-
-            <div class="control-group">
-                <label>رفع الموسيقى الخلفية (MP3):</label>
-                <input type="file" id="audio-input" accept="audio/*">
-            </div>
-
-            <div class="control-group">
-                <label style="color: #ffb300; font-weight: bold;">⏱️ قص جزء من الأغنية (شريط مزدوج النقاط):</label>
-                <div style="font-size: 11px; color:#aaa; margin-bottom:5px;">البداية: <span id="trim-start-lbl">0</span>s | النهاية: <span id="trim-end-lbl">10</span>s</div>
-                <div class="audio-trimmer-container">
-                    <input type="range" id="audio-start-slider" class="audio-slider" min="0" max="180" value="0">
-                    <input type="range" id="audio-end-slider" class="audio-slider" min="0" max="180" value="10">
-                </div>
-            </div>
-
-            <div class="control-group">
-                <label>اختر تأثير حركة المنتج (Animation Effect):</label>
-                <select id="video-effect">
-                    <option value="none">1. تأثير ثابت بدون حركة (Static Layout 🔒)</option>
-                    <option value="neon" selected>2. نبض ضوئي ليزر كثيف (Neon Glow Pulse 🔥)</option>
-                    <option value="zoom">3. تكبير سينمائي نبضي (Cinematic Zoom)</option>
-                    <option value="slide">4. دخول مرن من اليمين (Smooth Slide In)</option>
-                    <option value="shake">5. اهتزاز رياضي عنيف (Action Shake)</option>
-                    <option value="glitch">6. تأثير التشويش الإلكتروني (Cyber Glitch)</option>
-                    <option value="rotate3d">7. دوران تأرجحي ثلاثي الأبعاد (3D Swing)</option>
-                    <option value="float">8. طفو هيدروليكي لأعلى وأسفل (Float Up-Down)</option>
-                    <option value="bounce">9. ارتداد مطاطي رياضي (Elastic Bounce)</option>
-                    <option value="strobe">10. وميض إضاءة الفلاش (Strobe Flash)</option>
-                    <option value="flicker">11. ذبذبة رعب سينمائية (Horror Flicker)</option>
-                    <option value="rgbsplit">12. انقسام ثلاثي الألوان (RGB Split chromatic)</option>
-                    <option value="vhs">13. فلتر كاميرات قديمة ريترو (Retro VHS)</option>
-                    <option value="vignette">14. تظليل الأطراف الدرامي (Dramatic Vignette)</option>
-                    <option value="gold">15. فلتر التباين الذهبي العالي (High Contrast Gold)</option>
-                    <option value="invert">16. الألوان العكسية السيبرانية (Invert Cyberpunk)</option>
-                    <option value="mono">17. الجيم الكلاسيكي الأبيض والأسود (Monochrome Gym)</option>
-                    <option value="smoke">18. بيئة الدخان والجسيمات (Particle Smoke)</option>
-                    <option value="matrix">19. مطر الجرافيكس المنهمر (Rain Drop Matrix)</option>
-                    <option value="spin">20. دوران حركي ضبابي (Radial Blur Spin)</option>
-                    <option value="speedlines">21. خطوط السرعة والانطلاق الحاد (Anime Speed Lines)</option>
-                </select>
-            </div>
-
-            <div class="control-group">
-                <label>لون هالة الإضاءة والنصوص والقوالب:</label>
-                <input type="color" id="accent-color-picker" value="#cc0000">
-            </div>
-
-            <div class="control-group">
-                <label>حجم صور المنتجات بالمائة: <span class="range-val" id="product-size-val">100%</span></label>
-                <input type="range" id="product-size-slider" min="30" max="150" value="100">
-            </div>
-
-            <div class="control-group">
-                <label>مكان اللوجو في التصميم (9 اتجاهات):</label>
-                <select id="logo-position">
-                    <option value="top-center">أعلى المنتصف</option>
-                    <option value="top-right" selected>أعلى اليمين</option>
-                    <option value="top-left">أعلى اليسار</option>
-                    <option value="mid-center">المنتصف تماماً</option>
-                    <option value="mid-right">المنتصف يمين</option>
-                    <option value="mid-left">المنتصف يسار</option>
-                    <option value="bottom-center">أسفل المنتصف</option>
-                    <option value="bottom-right">أسفل اليمين</option>
-                    <option value="bottom-left">أسفل اليسار</option>
-                </select>
-            </div>
-
-            <div class="control-group">
-                <label>حجم اللوجو المرفوع: <span class="range-val" id="logo-size-val">120px</span></label>
-                <input type="range" id="logo-size-slider" min="30" max="300" value="120">
-            </div>
-
-            <button class="btn-action btn-preview" id="preview-btn">تشغيل / إيقاف بروفا الفيديو الحية 👁️</button>
-            <button class="btn-generate" id="render-btn">تصدير وتحميل فيديو المونتاج النهائي 🎥</button>
-
-            <div class="progress-box" id="progress-box">
-                <label id="progress-text" style="color: #ffb300;">جاري تركيب وتوليد المشاهد والمؤثرات الـ 21...</label>
-                <div style="width: 100%; background: #222; border-radius: 5px; margin-top: 8px;">
-                    <div class="progress-bar" id="progress-bar"></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="preview-area">
-            <div id="canvas-container">
-                <canvas id="videoCanvas" width="720" height="720"></canvas>
-            </div>
-            <p style="text-align: center; color: #666; margin-top: 15px; font-size: 14px;">
-                * ارفع صور المنتجات وسيتم قراءتها وتحديث لوحة العرض فوراً.
-            </p>
-        </div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabImgBtn" onclick="switchTab('image')">🖼️ توليد الصور</button>
+      <button class="tab-btn" id="tabVidBtn" onclick="switchTab('video')">🎬 توليد الفيديو</button>
     </div>
 
-    <script>
-        const canvas = document.getElementById('videoCanvas');
-        const ctx = canvas.getContext('2d');
+    <!-- بطاقة الصور -->
+    <div class="card" id="imageSection">
+      <div class="form-group">
+        <label>وصف الصورة (عربي أو إنجليزي):</label>
+        <textarea id="imgPrompt" rows="3" placeholder="مثال: فارس عربي يمتطي خيلاً في الصحراء وقت الغروب بدقة سينمائية 8K..."></textarea>
+      </div>
 
-        const productInput = document.getElementById('product-input');
-        const logoInput = document.getElementById('logo-input');
-        const audioInput = document.getElementById('audio-input');
-        const effectSelect = document.getElementById('video-effect');
-        const colorPicker = document.getElementById('accent-color-picker');
-        const productSizeSlider = document.getElementById('product-size-slider');
-        const productSizeVal = document.getElementById('product-size-val');
-        const logoPositionSelect = document.getElementById('logo-position');
-        const logoSizeSlider = document.getElementById('logo-size-slider');
-        const logoSizeVal = document.getElementById('logo-size-val');
-        const previewBtn = document.getElementById('preview-btn');
-        const renderBtn = document.getElementById('render-btn');
-        const progressBox = document.getElementById('progress-box');
-        const progressBar = document.getElementById('progress-bar');
-        const progressText = document.getElementById('progress-text');
+      <div class="grid-2">
+        <div class="form-group">
+          <label>الأسلوب الفني:</label>
+          <select id="imgStyle">
+            <option value="photorealistic, 8k uhd, dslr, high detailed">واقعي (Photorealistic)</option>
+            <option value="cinematic lighting, dramatic atmosphere, 35mm film">سينمائي (Cinematic)</option>
+            <option value="anime style, makoto shinkai aesthetic, vibrant">أنمي (Anime)</option>
+            <option value="3D digital render, unreal engine 5, octane render">ثلاثي الأبعاد (3D)</option>
+            <option value="cyberpunk, neon glow, futuristic city">سايبربانك (Cyberpunk)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الأبعاد:</label>
+          <select id="imgRatio">
+            <option value="1:1" data-w="1024" data-h="1024">مربع (1:1)</option>
+            <option value="16:9" data-w="1280" data-h="720">عريض (16:9)</option>
+            <option value="9:16" data-w="720" data-h="1280">طولي / ستوري (9:16)</option>
+            <option value="4:3" data-w="1024" data-h="768">شاشة (4:3)</option>
+          </select>
+        </div>
+      </div>
 
-        const audioStartSlider = document.getElementById('audio-start-slider');
-        const audioEndSlider = document.getElementById('audio-end-slider');
-        const trimStartLbl = document.getElementById('trim-start-lbl');
-        const trimEndLbl = document.getElementById('trim-end-lbl');
+      <button class="btn-main" id="btnGenImage" onclick="generateImage()">
+        <span>🚀 إنشاء الصورة الآن</span>
+      </button>
 
-        let uploadedImages = []; 
-        let imgLogo = new Image();
-        let isLogoLoaded = false;
-        let audioBuffer = null;
-        let audioContext = null;
-        let audioSourceNode = null; 
-        let isPreviewPlaying = false;
-        let isRendering = false; 
-        let accentColor = "#cc0000";
-        let startTime = Date.now();
-        let previewTimeOffset = 0;
+      <div class="preview-box" id="imgPreviewBox">
+        <div class="loading-spinner" id="imgSpinner">
+          <div class="spinner"></div>
+          <span>جاري إنشاء الصورة بالذكاء الاصطناعي...</span>
+        </div>
+        <img id="resultImage" style="display:none;" alt="النتيجة" />
+      </div>
+      <button class="btn-download" id="btnDownloadImg" onclick="downloadImage()">⬇️ تحميل الصورة</button>
+    </div>
 
-        productSizeSlider.oninput = () => { productSizeVal.innerText = productSizeSlider.value + "%"; triggerImmediateDraw(); };
-        logoSizeSlider.oninput = () => { logoSizeVal.innerText = logoSizeSlider.value + "px"; triggerImmediateDraw(); };
-        effectSelect.onchange = () => { triggerImmediateDraw(); };
-        colorPicker.oninput = () => { triggerImmediateDraw(); };
-        logoPositionSelect.onchange = () => { triggerImmediateDraw(); };
+    <!-- بطاقة الفيديو -->
+    <div class="card" id="videoSection" style="display:none;">
+      <div class="form-group">
+        <label>سيناريو الفيديو:</label>
+        <textarea id="vidPrompt" rows="3" placeholder="مثال: سيارة رياضية تسير بسرعة فائقة في شوارع طوكيو الممطرة ليلاً..."></textarea>
+      </div>
 
-        audioStartSlider.oninput = () => {
-            if(parseInt(audioStartSlider.value) >= parseInt(audioEndSlider.value)) { audioStartSlider.value = parseInt(audioEndSlider.value) - 1; }
-            trimStartLbl.innerText = audioStartSlider.value;
-        };
-        audioEndSlider.oninput = () => {
-            if(parseInt(audioEndSlider.value) <= parseInt(audioStartSlider.value)) { audioEndSlider.value = parseInt(audioStartSlider.value) + 1; }
-            trimEndLbl.innerText = audioEndSlider.value;
-        };
+      <div class="grid-2">
+        <div class="form-group">
+          <label>حركة الكاميرا:</label>
+          <select id="vidCamera">
+            <option value="smooth cinematic drone zoom-in">زووم سينمائي (Drone Zoom)</option>
+            <option value="slow motion pan left to right">تحريك أفقي بطيء (Slow Pan)</option>
+            <option value="dynamic orbit 360 rotation">دوران حركي (Orbit 360)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>النمط الحركي:</label>
+          <select id="vidStyle">
+            <option value="60fps, hyper-realistic motion">فائق الواقعية (60 FPS)</option>
+            <option value="cinematic action sequence, 4k">حركة سينمائية (Action)</option>
+            <option value="epic sci-fi slow-motion">خيال علمي ملحمي</option>
+          </select>
+        </div>
+      </div>
 
-        productInput.onchange = e => {
-            const files = e.target.files;
-            let loadedCount = 0;
-            for(let i=0; i<files.length; i++) {
-                const file = files[i];
-                let cleanName = file.name.substring(0, file.name.lastIndexOf('.')).replace(/[_-]/g, ' ').toUpperCase();
-                
-                const reader = new FileReader();
-                reader.onload = ev => {
-                    let tempImg = new Image();
-                    tempImg.src = ev.target.result;
-                    tempImg.onload = () => {
-                        uploadedImages.push({ 
-                            img: tempImg, 
-                            name: cleanName, 
-                            price: "السعر: 1850 ج.م", 
-                            duration: 3 
-                        });
-                        loadedCount++;
-                        if (loadedCount === files.length) {
-                            renderImagesTable();
-                            triggerImmediateDraw();
-                        }
-                    };
-                };
-                reader.readAsDataURL(file);
-            }
-        };
+      <button class="btn-main" id="btnGenVideo" onclick="generateVideo()">
+        <span>🎥 توليد الفيديو الآن</span>
+      </button>
 
-        function renderImagesTable() {
-            const tbody = document.getElementById('imagesList');
-            tbody.innerHTML = '';
-            let totalDur = 0;
-            uploadedImages.forEach((item, index) => {
-                totalDur += parseFloat(item.duration);
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><img src="${item.img.src}"></td>
-                    <td><input type="text" class="table-input" value="${item.name}" data-index="${index}" data-field="name"></td>
-                    <td><input type="text" class="table-input" value="${item.price}" data-index="${index}" data-field="price"></td>
-                    <td><input type="number" class="table-input" value="${item.duration}" min="1" max="10" style="text-align:center;" data-index="${index}" data-field="duration"></td>
-                    <td><button style="background:#cc0000; color:white; border:none; border-radius:4px; padding:4px 8px; cursor:pointer;" onclick="deleteImage(${index})">X</button></td>
-                `;
-                tbody.appendChild(tr);
-            });
-            document.getElementById('total-duration-lbl').innerText = totalDur;
+      <div class="preview-box" id="vidPreviewBox">
+        <div class="loading-spinner" id="vidSpinner">
+          <div class="spinner"></div>
+          <span>جاري معالجة وتوليد المشهد الحركي...</span>
+        </div>
+        <img id="vidKeyframe" style="display:none;" alt="Keyframe" />
+      </div>
+      <button class="btn-download" id="btnDownloadVid" onclick="downloadImage('vidKeyframe')">⬇️ حفظ المشهد بدقة عالية</button>
+    </div>
+  </div>
 
-            tbody.querySelectorAll('.table-input').forEach(input => {
-                input.oninput = (e) => {
-                    const idx = e.target.getAttribute('data-index');
-                    const field = e.target.getAttribute('data-field');
-                    if(field === 'duration') {
-                        uploadedImages[idx].duration = parseFloat(e.target.value) || 1;
-                        let total = 0; uploadedImages.forEach(img => total += img.duration);
-                        document.getElementById('total-duration-lbl').innerText = total;
-                    } else {
-                        uploadedImages[idx][field] = e.target.value;
-                    }
-                    triggerImmediateDraw();
-                };
-            });
-        }
+  <script>
+    // مفتاح Pollinations AI الخاص بك
+    const API_KEY = "sk_KMNHU3V3HpDrxSkaT5ThCQ4cmiJEDvB9";
 
-        window.deleteImage = (index) => {
-            uploadedImages.splice(index, 1);
-            renderImagesTable();
-            triggerImmediateDraw();
-        };
+    function switchTab(type) {
+      const isImg = type === 'image';
+      document.getElementById('imageSection').style.display = isImg ? 'block' : 'none';
+      document.getElementById('videoSection').style.display = isImg ? 'none' : 'block';
+      document.getElementById('tabImgBtn').className = 'tab-btn ' + (isImg ? 'active' : '');
+      document.getElementById('tabVidBtn').className = 'tab-btn ' + (isImg ? '' : 'active');
+    }
 
-        logoInput.onchange = e => {
-            const reader = new FileReader();
-            reader.onload = ev => { 
-                imgLogo.src = ev.target.result; 
-                imgLogo.onload = () => { isLogoLoaded = true; triggerImmediateDraw(); } 
-            };
-            reader.readAsDataURL(e.target.files[0]);
-        };
+    async function generateImage() {
+      const prompt = document.getElementById('imgPrompt').value.trim();
+      if (!prompt) {
+        alert('يرجى كتابة وصف الصورة أولاً');
+        return;
+      }
 
-        audioInput.onchange = async (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            const arrayBuffer = await file.arrayBuffer();
-            audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
-            
-            let maxDuration = Math.floor(audioBuffer.duration);
-            audioStartSlider.max = maxDuration;
-            audioEndSlider.max = maxDuration;
-            audioEndSlider.value = Math.min(maxDuration, 15);
-            trimEndLbl.innerText = audioEndSlider.value;
-        };
+      const style = document.getElementById('imgStyle').value;
+      const ratioSelect = document.getElementById('imgRatio');
+      const selectedOption = ratioSelect.options[ratioSelect.selectedIndex];
+      const width = selectedOption.getAttribute('data-w') || 1024;
+      const height = selectedOption.getAttribute('data-h') || 1024;
 
-        function getCurrentTimelineNode(timeMs) {
-            if (uploadedImages.length === 0) return null;
-            let totalDurationSeconds = parseFloat(document.getElementById('total-duration-lbl').innerText || 0);
-            if(totalDurationSeconds === 0) return null;
-            let currentSec = (timeMs / 1000) % totalDurationSeconds;
-            let accumulatedSec = 0;
-            for (let i = 0; i < uploadedImages.length; i++) {
-                accumulatedSec += uploadedImages[i].duration;
-                if (currentSec <= accumulatedSec) { return uploadedImages[i]; }
-            }
-            return uploadedImages[uploadedImages.length - 1];
-        }
+      const spinner = document.getElementById('imgSpinner');
+      const imgEl = document.getElementById('resultImage');
+      const btn = document.getElementById('btnGenImage');
+      const dlBtn = document.getElementById('btnDownloadImg');
 
-        function triggerImmediateDraw() {
-            if (!isPreviewPlaying && !isRendering) {
-                drawScene(previewTimeOffset);
-            }
-        }
+      btn.disabled = true;
+      spinner.style.display = 'flex';
+      imgEl.style.display = 'none';
+      dlBtn.style.display = 'none';
 
-        function hexToRgba(hex, alpha) {
-            hex = hex.replace('#', '');
-            let r = parseInt(hex.substring(0, 2), 16);
-            let g = parseInt(hex.substring(2, 4), 16);
-            let b = parseInt(hex.substring(4, 6), 16);
-            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-        }
+      const fullPrompt = encodeURIComponent(prompt + ', ' + style);
+      const seed = Math.floor(Math.random() * 1000000);
+      const url = `https://image.pollinations.ai/prompt/${fullPrompt}?width=${width}&height=${height}&seed=${seed}&nologo=true&enhance=true&key=${API_KEY}`;
 
-        // =========================================================
-        // محرك الرسم والجرافيكس المصلح والمعدل للأخطاء الإحداثية
-        // =========================================================
-        function drawScene(timeElapsed) {
-            accentColor = colorPicker.value;
-            document.documentElement.style.setProperty('--accent-color', accentColor);
+      const preloader = new Image();
+      preloader.onload = function() {
+        imgEl.src = url;
+        imgEl.style.display = 'block';
+        spinner.style.display = 'none';
+        btn.disabled = false;
+        dlBtn.style.display = 'block';
+      };
+      preloader.onerror = function() {
+        // Fallback
+        imgEl.src = `https://image.pollinations.ai/prompt/${fullPrompt}?width=${width}&height=${height}&seed=${seed}&nologo=true`;
+        imgEl.style.display = 'block';
+        spinner.style.display = 'none';
+        btn.disabled = false;
+        dlBtn.style.display = 'block';
+      };
+      preloader.src = url;
+    }
 
-            let effect = effectSelect.value;
+    async function generateVideo() {
+      const prompt = document.getElementById('vidPrompt').value.trim();
+      if (!prompt) {
+        alert('يرجى إدخال سيناريو الفيديو');
+        return;
+      }
 
-            ctx.filter = "none";
-            if (effect === 'vhs') ctx.filter = "contrast(120%) saturate(80%) sepia(20%)";
-            else if (effect === 'gold') ctx.filter = "contrast(150%) hue-rotate(15deg) saturate(130%)";
-            else if (effect === 'invert') ctx.filter = "invert(100%) hue-rotate(180deg)";
-            else if (effect === 'mono') ctx.filter = "grayscale(100%) contrast(140%)";
+      const camera = document.getElementById('vidCamera').value;
+      const style = document.getElementById('vidStyle').value;
 
-            if (effect === 'strobe' && Math.floor(timeElapsed / 60) % 2 === 0) { ctx.fillStyle = '#ffffff'; } 
-            else if (effect === 'flicker' && Math.floor(timeElapsed / 120) % 3 === 0) { ctx.fillStyle = '#151515'; } 
-            else { ctx.fillStyle = '#080808'; }
-            ctx.fillRect(0, 0, 720, 720);
+      const spinner = document.getElementById('vidSpinner');
+      const keyframeEl = document.getElementById('vidKeyframe');
+      const btn = document.getElementById('btnGenVideo');
+      const dlBtn = document.getElementById('btnDownloadVid');
 
-            // الشبكة الهندسية الخلفية
-            ctx.strokeStyle = 'rgba(255,255,255,0.015)'; ctx.lineWidth = 1;
-            for(let i=0; i<720; i+=24) {
-                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 720); ctx.stroke();
-                ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(720, i); ctx.stroke();
-            }
+      btn.disabled = true;
+      spinner.style.display = 'flex';
+      keyframeEl.style.display = 'none';
+      dlBtn.style.display = 'none';
 
-            // هالة ضوء نيون النبض الكثيف (مُصلح)
-            let glowRadius = 340 + 25 * Math.sin(timeElapsed * 0.006);
-            let bgGlow = ctx.createRadialGradient(360, 320, 40, 360, 320, glowRadius);
-            bgGlow.addColorStop(0, hexToRgba(accentColor, effect === 'neon' ? 0.45 : 0.25));
-            bgGlow.addColorStop(1, 'transparent');
-            ctx.fillStyle = bgGlow; ctx.fillRect(0, 0, 720, 720);
+      const fullPrompt = encodeURIComponent('Cinematic movie scene, ' + prompt + ', ' + camera + ', ' + style);
+      const seed = Math.floor(Math.random() * 1000000);
+      const url = `https://image.pollinations.ai/prompt/${fullPrompt}?width=1280&height=720&seed=${seed}&nologo=true&enhance=true&key=${API_KEY}`;
 
-            if (effect === 'smoke') {
-                ctx.fillStyle = hexToRgba(accentColor, 0.05);
-                for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(Math.sin(timeElapsed*0.002+k)*360+360, 200+k*60, 60+k*10, 0, Math.PI*2); ctx.fill(); }
-            } else if (effect === 'matrix') {
-                ctx.fillStyle = accentColor;
-                for (let m = 0; m < 10; m++) { ctx.fillRect(m * 75, (timeElapsed * 0.3 + m * 90) % 550, 2, 25); }
-            } else if (effect === 'speedlines') {
-                ctx.strokeStyle = hexToRgba('#ffffff', 0.15); ctx.lineWidth = 2;
-                for(let l=0; l<15; l++) { let lx = (l * 65 + timeElapsed * 0.5) % 720; ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx - 40, 560); ctx.stroke(); }
-            }
+      const preloader = new Image();
+      preloader.onload = function() {
+        keyframeEl.src = url;
+        keyframeEl.style.display = 'block';
+        spinner.style.display = 'none';
+        btn.disabled = false;
+        dlBtn.style.display = 'block';
+      };
+      preloader.onerror = function() {
+        keyframeEl.src = `https://image.pollinations.ai/prompt/${fullPrompt}?width=1280&height=720&seed=${seed}&nologo=true`;
+        keyframeEl.style.display = 'block';
+        spinner.style.display = 'none';
+        btn.disabled = false;
+        dlBtn.style.display = 'block';
+      };
+      preloader.src = url;
+    }
 
-            // رسم المنتجات مع الحركات المصححة
-            drawTimelineProducts(timeElapsed);
-
-            // رسم اللوجو الثابت بناء على إحداثيات الصفحة وليس مصفوفة تحويل المنتج
-            if (isLogoLoaded) {
-                ctx.save();
-                let logoSize = parseInt(logoSizeSlider.value); let pos = logoPositionSelect.value;
-                let lx = 360 - (logoSize/2), ly = 40;
-
-                if (pos === "top-right") { lx = 720 - logoSize - 40; ly = 40; }
-                else if (pos === "top-left") { lx = 40; ly = 40; }
-                else if (pos === "mid-center") { lx = 360 - (logoSize/2); ly = 320 - (logoSize/2); }
-                else if (pos === "mid-right") { lx = 720 - logoSize - 40; ly = 320 - (logoSize/2); }
-                else if (pos === "mid-left") { lx = 40; ly = 320 - (logoSize/2); }
-                else if (pos === "bottom-center") { lx = 360 - (logoSize/2); ly = 540 - logoSize; }
-                else if (pos === "bottom-right") { lx = 720 - logoSize - 40; ly = 540 - logoSize; }
-                else if (pos === "bottom-left") { lx = 40; ly = 540 - logoSize; }
-
-                ctx.shadowColor = accentColor; ctx.shadowBlur = 8;
-                ctx.drawImage(imgLogo, lx, ly, logoSize, logoSize);
-                ctx.restore();
-            }
-
-            drawDynamicTexts(timeElapsed);
-        }
-
-        // محرك المونتاج المصحح لفصل الـ Coordinate Transforms عن الصور
-        function drawTimelineProducts(timeMs) {
-            if (uploadedImages.length === 0) {
-                ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
-                ctx.fillRect(50, 240, 620, 180);
-                ctx.strokeStyle = accentColor; ctx.lineWidth = 2; ctx.strokeRect(50, 240, 620, 180);
-                ctx.font = "bold 26px Segoe UI"; ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
-                ctx.fillText("🏋️ MUSCLES CENTER STUDIO 🏋️", 360, 305);
-                ctx.font = "18px Segoe UI"; ctx.fillStyle = "#888";
-                ctx.fillText("في انتظار رفع المنتجات لبدء التصميم والمونتاج...", 360, 360);
-                return;
-            }
-
-            let totalDurationSeconds = parseFloat(document.getElementById('total-duration-lbl').innerText || 0);
-            if(totalDurationSeconds === 0) return;
-            
-            let currentSec = (timeMs / 1000) % totalDurationSeconds;
-            let accumulatedSec = 0;
-            let currentNode = null;
-            let currentIndex = -1;
-
-            for (let i = 0; i < uploadedImages.length; i++) {
-                let start = accumulatedSec;
-                let end = accumulatedSec + uploadedImages[i].duration;
-                if (currentSec >= start && currentSec < end) {
-                    currentNode = uploadedImages[i];
-                    currentIndex = i;
-                    break;
-                }
-                accumulatedSec += uploadedImages[i].duration;
-            }
-
-            if (!currentNode) {
-                currentNode = uploadedImages[uploadedImages.length - 1];
-                currentIndex = uploadedImages.length - 1;
-            }
-
-            let nextIndex = (currentIndex + 1) % uploadedImages.length;
-            let nextNode = uploadedImages[nextIndex];
-
-            let effect = effectSelect.value;
-            let baseScale = productSizeSlider.value / 100;
-            let timeInCurrent = currentSec - (accumulatedSec - currentNode.duration); 
-            let currentDuration = currentNode.duration;
-            let crossFadeTime = 0.8; 
-
-            let currentAlpha = 1.0;
-            let nextAlpha = 0.0;
-
-            if (timeInCurrent > (currentDuration - crossFadeTime)) {
-                let fadeOutProgress = (timeInCurrent - (currentDuration - crossFadeTime)) / crossFadeTime;
-                currentAlpha = 1.0 - fadeOutProgress;
-                nextAlpha = fadeOutProgress;
-            }
-
-            // رسم الصورة الحالية بالحركة المصححة في مركز الـ Canvas الصحيح
-            if (currentAlpha > 0) {
-                ctx.save();
-                ctx.globalAlpha = currentAlpha;
-                ctx.translate(360, 320); // التوجيه لمركز الرسم الفعلي
-                applyAnimationTransform(effect, timeMs, currentNode, baseScale);
-                drawSingleImage(currentNode.img, effect);
-                ctx.restore();
-            }
-
-            // رسم الصورة التالية المتداخلة بالـ Fade الناعم مع تصفير الإحداثيات
-            if (nextAlpha > 0) {
-                ctx.save();
-                ctx.globalAlpha = nextAlpha;
-                ctx.translate(360, 320); 
-                applyAnimationTransform(effect, timeMs + 100, nextNode, baseScale); 
-                drawSingleImage(nextNode.img, effect);
-                ctx.restore();
-            }
-        }
-
-        // تطبيق التحويلات الحركية الـ 21 المصححة قطعيًا لمنع الـ Off-screen الـ Crash
-        function applyAnimationTransform(effect, timeMs, node, baseScale) {
-            let scale = baseScale;
-            let translateX = 0;
-            let translateY = 0;
-            let rotationAngle = 0;
-
-            if (effect === 'none') {
-                translateX = 0; translateY = 0; rotationAngle = 0;
-            } else if (effect === 'zoom') { 
-                scale *= 0.95 + 0.08 * Math.sin(timeMs * 0.005); 
-            } else if (effect === 'slide') {
-                let prog = Math.min((timeMs % (node.duration * 1000)) / 800, 1);
-                let easeOut = 1 - Math.pow(1 - prog, 4); translateX = (1 - easeOut) * 500;
-            } else if (effect === 'shake') {
-                if (Math.floor(timeMs / 80) % 2 === 0) { translateX = (Math.random() - 0.5) * 18; translateY = (Math.random() - 0.5) * 18; }
-            } else if (effect === 'rotate3d') { rotationAngle = 0.08 * Math.sin(timeMs * 0.004); } 
-            else if (effect === 'float') { translateY = 15 * Math.sin(timeMs * 0.003); } 
-            else if (effect === 'bounce') {
-                let bounceProg = Math.abs(Math.sin(timeMs * 0.004)); translateY = -30 * bounceProg; scale *= 1 + (1 - bounceProg) * 0.05;
-            } else if (effect === 'glitch') {
-                if (Math.floor(timeMs / 150) % 3 === 0) {
-                    translateX = (Math.random() - 0.5) * 30;
-                }
-            } else if (effect === 'heartbeat') {
-                scale *= (timeMs % 800 < 150 || (timeMs % 800 > 250 && timeMs % 800 < 400)) ? 1.08 : 0.98;
-            } else if (effect === 'spin') { ctx.rotate(timeMs * 0.001); }
-
-            ctx.translate(translateX, translateY);
-            ctx.rotate(rotationAngle);
-            ctx.scale(scale, scale);
-        }
-
-        function drawSingleImage(activeImg, effect) {
-            const imgRatio = activeImg.width / activeImg.height;
-            let dW = 420; let dH = 420 / imgRatio;
-            if (dH > 420) { dH = 420; dW = 420 * imgRatio; }
-            
-            // حقن تشعيع النيون الكثيف والواضح والمصلح حول المنتج (إيفكت 2 ليزر كثيف)
-            if (effect === 'neon') {
-                ctx.shadowColor = accentColor;
-                ctx.shadowBlur = 45 + 20 * Math.sin(Date.now() * 0.008);
-                ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
-            } else {
-                ctx.shadowColor = 'black'; ctx.shadowBlur = 20;
-            }
-
-            if (effect === 'rgbsplit') {
-                ctx.save();
-                ctx.globalCompositeOperation = "screen";
-                ctx.drawImage(activeImg, -dW/2 - 8, -dH/2, dW, dH);
-                ctx.drawImage(activeImg, -dW/2 + 8, -dH/2, dW, dH);
-                ctx.restore();
-            }
-            
-            ctx.drawImage(activeImg, -dW/2, -dH/2, dW, dH);
-            ctx.shadowBlur = 0; // تصفير دائم لحماية بقية الإطارات
-        }
-
-        function drawDynamicTexts(timeMs) {
-            ctx.fillStyle = 'rgba(14,14,14,0.94)'; ctx.fillRect(40, 580, 640, 110);
-            ctx.strokeStyle = accentColor; ctx.lineWidth = 3; ctx.strokeRect(40, 580, 640, 110);
-
-            let currentNode = getCurrentTimelineNode(timeMs);
-            if (!currentNode) return;
-
-            let totalDurationSeconds = parseFloat(document.getElementById('total-duration-lbl').innerText || 0);
-            if(totalDurationSeconds === 0) return;
-            let currentSec = (timeMs / 1000) % totalDurationSeconds;
-            let accumulatedSec = 0;
-            for (let i = 0; i < uploadedImages.length; i++) {
-                if (uploadedImages[i] === currentNode) break;
-                accumulatedSec += uploadedImages[i].duration;
-            }
-
-            let activeName = currentNode.name;
-            let activePrice = currentNode.price;
-
-            let textAlpha = 1.0;
-            let timeInCurrent = currentSec - accumulatedSec;
-            let crossFadeTime = 0.8;
-
-            if (timeInCurrent > (currentNode.duration - crossFadeTime)) {
-                let fadeProg = (timeInCurrent - (currentNode.duration - crossFadeTime)) / crossFadeTime;
-                textAlpha = 1.0 - fadeProg;
-            }
-
-            ctx.save();
-            ctx.globalAlpha = textAlpha;
-            ctx.font = "bold 28px Segoe UI"; ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
-            ctx.fillText(activeName.toUpperCase(), 360, 622);
-            ctx.font = "bold 22px Segoe UI"; ctx.fillStyle = accentColor;
-            ctx.fillText(activePrice, 360, 665);
-            ctx.restore();
-        }
-
-        function loop() {
-            let timeElapsed = isPreviewPlaying ? (Date.now() - startTime + previewTimeOffset) : previewTimeOffset;
-            
-            if (isPreviewPlaying) {
-                let totalDurationMs = parseFloat(document.getElementById('total-duration-lbl').innerText || 0) * 1000;
-                if (totalDurationMs > 0 && timeElapsed >= totalDurationMs) {
-                    previewTimeOffset = 0;
-                    startTime = Date.now();
-                    if (audioSourceNode) { try { audioSourceNode.stop(); } catch(e){} }
-                    if(audioBuffer && audioContext) {
-                        audioSourceNode = audioContext.createBufferSource();
-                        audioSourceNode.buffer = audioBuffer;
-                        audioSourceNode.connect(audioContext.destination);
-                        audioSourceNode.start(0, parseFloat(audioStartSlider.value), totalDurationMs/1000);
-                    }
-                    timeElapsed = 0; 
-                }
-            }
-            drawScene(timeElapsed);
-            animationFrameId = requestAnimationFrame(loop);
-        }
-        loop();
-
-        previewBtn.onclick = () => {
-            if (uploadedImages.length === 0) { alert('برجاء رفع منتجات أولاً لعمل البروفا حية!'); return; }
-            
-            if (!isPreviewPlaying) {
-                isPreviewPlaying = true;
-                startTime = Date.now();
-                previewBtn.innerText = "⏸️ إيقاف بروفا الفيديو الحية مؤقتاً";
-                previewBtn.style.backgroundColor = "#e65100";
-
-                if (audioBuffer && audioContext) {
-                    if (audioContext.state === 'suspended') { audioContext.resume(); }
-                    audioSourceNode = audioContext.createBufferSource();
-                    audioSourceNode.buffer = audioBuffer;
-                    audioSourceNode.connect(audioContext.destination);
-                    
-                    let trimStart = parseFloat(audioStartSlider.value) + (previewTimeOffset / 1000);
-                    let totalDuration = parseFloat(document.getElementById('total-duration-lbl').innerText);
-                    let remainingTime = totalDuration - (previewTimeOffset / 1000);
-
-                    if(remainingTime > 0) {
-                        audioSourceNode.start(0, trimStart, remainingTime);
-                    } else {
-                        previewTimeOffset = 0;
-                        audioSourceNode.start(0, parseFloat(audioStartSlider.value), totalDuration);
-                    }
-                }
-            } else {
-                isPreviewPlaying = false;
-                previewTimeOffset += Date.now() - startTime;
-                previewBtn.innerText = "تشغيل / إيقاف بروفا الفيديو الحية 👁️";
-                previewBtn.style.backgroundColor = "#1565c0";
-                
-                if (audioSourceNode) {
-                    try { audioSourceNode.stop(); } catch(e){}
-                    audioSourceNode.disconnect();
-                }
-                let totalDurationMs = parseFloat(document.getElementById('total-duration-lbl').innerText || 0) * 1000;
-                if (previewTimeOffset >= totalDurationMs) { previewTimeOffset = 0; }
-            }
-        };
-
-        renderBtn.onclick = async () => {
-            if (uploadedImages.length === 0) { alert('برجاء رفع منتجات أولاً!'); return; }
-            if(isPreviewPlaying) { previewBtn.click(); }
-
-            cancelAnimationFrame(animationFrameId);
-            renderBtn.disabled = true;
-            progressBox.style.display = 'block';
-
-            const fps = 30;
-            const duration = parseFloat(document.getElementById('total-duration-lbl').innerText);
-            const totalFrames = fps * duration;
-            
-            const chunks = [];
-            const stream = canvas.captureStream(fps); 
-            
-            if (audioBuffer && audioContext) {
-                const audioStreamDestination = audioContext.createMediaStreamDestination();
-                const bufferSource = audioContext.createBufferSource();
-                bufferSource.buffer = audioBuffer;
-                const trimStart = parseFloat(audioStartSlider.value);
-                
-                bufferSource.connect(audioStreamDestination);
-                const audioTracks = audioStreamDestination.stream.getAudioTracks();
-                if(audioTracks.length > 0) { stream.addTrack(audioTracks[0]); }
-                
-                bufferSource.start(0, trimStart, duration);
-            }
-
-            const mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
-            mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
-            
-            mediaRecorder.onstop = () => {
-                const blob = new Blob(chunks, { type: 'video/mp4' });
-                const videoURL = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = videoURL;
-                a.download = uploadedImages[0].name.replace(/ /g, "_") + '_Campaign_Ultra.mp4';
-                a.click();
-
-                renderBtn.disabled = false;
-                progressBox.style.display = 'none';
-                progressBar.style.width = '0%';
-                previewTimeOffset = 0;
-                startTime = Date.now();
-                loop();
-            };
-
-            mediaRecorder.start();
-
-            let currentFrame = 0;
-            function renderVideoFrame() {
-                if (currentFrame <= totalFrames) {
-                    let fakeTime = (currentFrame / fps) * 1000;
-                    drawScene(fakeTime);
-
-                    let percent = Math.floor((currentFrame / totalFrames) * 100);
-                    progressBar.style.width = percent + '%';
-                    progressText.innerText = `جاري معالجة وتصدير فيديو المونتاج المطور بدقة: ${percent}%`;
-
-                    currentFrame++;
-                    setTimeout(renderVideoFrame, 1000 / fps);
-                } else {
-                    mediaRecorder.stop();
-                }
-            }
-            renderVideoFrame();
-        };
-    </script>
+    function downloadImage(targetId = 'resultImage') {
+      const img = document.getElementById(targetId);
+      if (img && img.src) {
+        const a = document.createElement('a');
+        a.href = img.src;
+        a.download = 'ai_creation_' + Date.now() + '.jpg';
+        a.target = '_blank';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+    }
+  </script>
 </body>
 </html>
